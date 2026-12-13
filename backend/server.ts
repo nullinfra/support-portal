@@ -6,7 +6,7 @@ import {
 } from "node:http";
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
-import { fresh, latest, query, save } from "./store.ts";
+import { getOrCreate, latest, query, reset, save } from "./store.ts";
 import { turn, visible } from "./portal.ts";
 
 const persona = z.enum(["tomas", "ines"]);
@@ -88,11 +88,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
   }
   if (path === "/api/view" && req.method === "GET") {
     const p = persona.parse(url.searchParams.get("persona"));
-    let state = await latest(owner, p);
-    if (!state) {
-      state = fresh(p, crypto.randomUUID());
-      await save(owner, state, crypto.randomUUID(), null);
-    }
+    const state = await getOrCreate(owner, p);
     return json(res, 200, visible(state));
   }
   if (
@@ -114,10 +110,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
   try {
     if (path === "/api/reset") {
       const p = persona.parse(body.persona);
-      const state = fresh(p, crypto.randomUUID());
-      if (body.all === true)
-        await query("DELETE FROM turns WHERE owner_id=$1", [owner]);
-      await save(owner, state, crypto.randomUUID(), null);
+      const state = await reset(owner, p, body.all === true);
       return json(res, 200, visible(state));
     }
     if (path !== "/api/turn") return json(res, 404, { error: "Not found" });

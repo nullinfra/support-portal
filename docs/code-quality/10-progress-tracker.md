@@ -1,13 +1,13 @@
 # 10 / Progress and decisions
 
-13 December 2026 · Phase 1 submitted for discussion. No application edits or production operations. [Briefing](Support-Portal-Engineering-Review.pdf) · [Assessment](02-code-quality-audit.md) · [Roadmap](09-refactoring-roadmap.md)
+13 December 2026 · [B04 implementation and verification](11-b04-conversation-concurrency.md) · [Visual summary](B04-Concurrency-Report.pdf). The requested B04 change also resolved the B01 reset failure path. Merged onto the checkpoint and resume work, re-verified in isolation, awaiting deployment. The original Phase 1 documents and hashes below describe the pre-fix state. [Briefing](Support-Portal-Engineering-Review.pdf) · [Assessment](02-code-quality-audit.md) · [Roadmap](09-refactoring-roadmap.md)
 
 | Stage | Status | Exit evidence |
 |---|---|---|
 | 1 Static audit | Delivered | Architecture, 12 scores, 27 findings, proposed design and roadmap |
 | Discussion | Pending | Decisions below and permission for isolated baseline |
 | 2 Baseline | Awaiting agreement | [Matrix and artifacts](07-testing-strategy.md), command results, measurements and failure captures |
-| 3 Refactoring | Awaiting separate approval | Per-change before/after, tests, screenshots and rollback |
+| 3 Refactoring | B04 authorized individually, remaining work pending | Per-change before/after, tests, screenshots and rollback |
 | Production | Outside current scope | Explicit release criteria, operator and customer controls |
 
 ## Decisions to record
@@ -28,10 +28,10 @@
 | [F04](03-frontend-review.md) | P2 | Review tab focus and keyboard operation | Open |
 | [F05](03-frontend-review.md) | P3 | Map overrides before any extraction | Open |
 | [F06](03-frontend-review.md) | P4 | Remove only proven unused exports | Open |
-| [B01](04-backend-review.md) | P1 | An unsuccessful reset can still erase history | Open |
+| [B01](04-backend-review.md) | P1 | An unsuccessful reset can still erase history | Fixed with B04, rollback tested |
 | [B03](04-backend-review.md) | P2 | Script matching uses the wrong case fields | Open |
 | [B02](04-backend-review.md) | P1 | A retry cannot identify a committed turn | Open |
-| [B04](04-backend-review.md) | P1 | Latest is inferred from timestamps | Open |
+| [B04](04-backend-review.md) | P1 | Latest is inferred from timestamps | Fixed, tested on both databases |
 | [B05](04-backend-review.md) | P2 | Snapshot reads assume today’s fields | Open |
 | [B06](04-backend-review.md) | P2 | Full snapshots grow with every turn | Open |
 | [B07](04-backend-review.md) | P2 | The turn timer does not bound the database | Open |

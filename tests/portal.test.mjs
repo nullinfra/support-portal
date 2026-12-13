@@ -5,7 +5,7 @@ process.env.LOCAL_DB = "memory://";
 delete process.env.PGHOST;
 delete process.env.DATABASE_URL;
 const { validate } = await import("../backend/model.ts");
-const { fresh, save, latest } = await import("../backend/store.ts");
+const { fresh, getOrCreate, save, latest } = await import("../backend/store.ts");
 const { turn, visible } = await import("../backend/portal.ts");
 const create = () => fresh("tomas", crypto.randomUUID());
 const send = (s, t, submit = false) =>
@@ -45,24 +45,28 @@ test("real v7 key, incident page, follow-up, and undocumented key", async () => 
   assert.equal(state.resources.length, 2);
 });
 test("VPN review requires explicit submission and survives persistence", async () => {
-  const state = create();
-  await send(state, "My VPN drops every hour");
+  const owner = crypto.randomUUID();
+  const state = await getOrCreate(owner, "tomas");
+  async function message(text) {
+    await send(state, text);
+    assert.equal(await save(owner, state, crypto.randomUUID(), null), true);
+  }
+  await message("My VPN drops every hour");
   assert.equal(state.page.kind, "choice");
-  await send(state, "DEMO-0201");
+  await message("DEMO-0201");
   assert.equal(state.page.kind, "choice");
-  await send(state, "IKEv2");
+  await message("IKEv2");
   assert.equal(state.platform, "o11");
-  await send(state, "Still broken");
+  await message("Still broken");
   assert.equal(state.caseDraft.state, "review");
-  await send(state, "What happens if I press Send?");
+  await message("What happens if I press Send?");
   assert.equal(state.caseDraft.state, "draft");
   await assert.rejects(send(structuredClone(state), "Send", true));
-  await send(state, "Review my case");
+  await message("Review my case");
   await send(state, "Send", true);
   state.caseDraft.submittedAt -= 12000;
   assert.ok(visible(state).engineer.length > 0);
-  const owner = crypto.randomUUID(),
-    id = crypto.randomUUID();
+  const id = crypto.randomUUID();
   assert.equal(await save(owner, state, id, null), true);
   assert.equal(await save(owner, state, id, null), false);
   assert.equal(
@@ -101,14 +105,14 @@ test("training and platform change use their own review steps", async () => {
 });
 
 test("BUG-003 hourly VPN collects missing facts and resumes after reload", async () => {
-  const state = create();
+  const owner = crypto.randomUUID();
+  const state = await getOrCreate(owner, "tomas");
   const run = await send(state, "VPN drops every hour");
   assert.ok(
     run.timeline.some((e) => e.name.endsWith("vpn-troubleshooting-guide.md")),
   );
   assert.equal(state.page.kind, "choice");
-  const owner = crypto.randomUUID();
-  await save(owner, state, crypto.randomUUID(), null);
+  assert.equal(await save(owner, state, crypto.randomUUID(), null), true);
   const restored = await latest(owner, "tomas");
   await send(restored, "DEMO-0201");
   assert.deepEqual(
@@ -129,14 +133,14 @@ test("BUG-003 hourly VPN collects missing facts and resumes after reload", async
 });
 test("resume VPN from the final response after reload without another tool call", async () => {
   const owner = crypto.randomUUID();
-  const state = create();
+  const state = await getOrCreate(owner, "tomas");
   await send(state, "VPN drops every hour");
   const id = state.checkpoint.responseId;
   assert.ok(id);
   assert.equal(state.messages.at(-1).responseId, id);
   assert.equal("checkpoint" in visible(state), false);
   assert.equal("responseId" in visible(state).messages.at(-1), false);
-  await save(owner, state, crypto.randomUUID(), null);
+  assert.equal(await save(owner, state, crypto.randomUUID(), null), true);
   const restored = await latest(owner, "tomas");
   for (const answer of ["O11", "IKEv2"]) {
     const metrics = await send(restored, answer);
@@ -196,8 +200,8 @@ test("BUG-003 known IKEv2 skips repeat question and case requests bypass trouble
 
 test("findings require opened evidence and reported observations, survive reload and can be withdrawn", async () => {
   const { updateDraft } = await import("../backend/draft.ts");
-  const state = create(),
-    owner = crypto.randomUUID(),
+  const owner = crypto.randomUUID(),
+    state = await getOrCreate(owner, "tomas"),
     cite = "/both/page.md",
     text = "The log shows a timeout";
   const cause = {
@@ -228,7 +232,8 @@ test("findings require opened evidence and reported observations, survive reload
   const reply = parse([cite], [text]);
   assert.deepEqual(reply.sources, [cite]);
   updateDraft(state, text, reply, false);
-  await save(owner, state, crypto.randomUUID(), null);
+  state.seq++;
+  assert.equal(await save(owner, state, crypto.randomUUID(), null), true);
   const saved = await latest(owner, "tomas");
   assert.deepEqual(saved.findings, proposal.findings);
   assert.equal(saved.caseDraft.fields.symptoms.source, "person");

@@ -12,7 +12,7 @@ npm run build
 npm start
 ```
 
-Open [the portal](http://127.0.0.1:4100). One process serves both the browser build and the API. Without database settings it uses PGlite, an embedded PostgreSQL build stored in .portal-db. Run only one instance per local data directory. For a PostgreSQL server set DATABASE_URL or the standard PGHOST, PGDATABASE, PGUSER and PGPASSWORD variables. The service creates its turns table on startup. A browser cookie separates testers. Reset demo clears both personas for the current browser.
+Open [the portal](http://127.0.0.1:4100). One process serves both the browser build and the API. Without database settings it uses PGlite, an embedded PostgreSQL build stored in .portal-db. Run only one instance per local data directory. For a PostgreSQL server set DATABASE_URL or the standard PGHOST, PGDATABASE, PGUSER and PGPASSWORD variables. On startup the service creates the turns table and an active_conversations table pointing to one saved revision per browser owner and persona. On first upgrade, stop all old writers before starting the new service. Existing snapshots are preserved. See the [B04 migration and rollback notes](docs/code-quality/11-b04-conversation-concurrency.md). A browser cookie separates testers. Reset demo clears both personas for the current browser.
 
 ## Try a conversation
 
@@ -30,7 +30,7 @@ Set a new POSTGRES_PASSWORD in .env. Run `docker compose up --build` and open th
 
 ## Verification
 
-Run `npm test` for the isolated model, validation, database and conversation tests. For the browser test, start a mock server, run `npx playwright install chromium` once and then `npm run smoke`. Set CHROMIUM_PATH to use an existing browser. PORTAL_URL overrides the test URL. Export DEV_TOKEN to exercise the authorized dashboard. Browser tests save local PNG captures.
+Run `npm test` for the isolated model, validation, database and conversation tests. The concurrency tests default to in-memory PGlite. For PostgreSQL, set `PORTAL_TEST_POSTGRES` to a disposable database URL and run `node --test tests/concurrency.test.mjs`. The test creates and removes a unique schema. Leave this variable unset for normal runs. For the browser test, start a mock server, run `npx playwright install chromium` once and then `npm run smoke`. Set CHROMIUM_PATH to use an existing browser. PORTAL_URL overrides the test URL. Export DEV_TOKEN to exercise the authorized dashboard. Browser tests save local PNG captures.
 
 ## Current pilot limits
 
