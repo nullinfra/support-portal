@@ -1,0 +1,48 @@
+@import 'tailwindcss/theme.css';
+@import './tokens.css';
+@import './app.css';
+@import './extra.css';
+@import 'tailwindcss/utilities.css';
+@theme inline { --font-sans: "Inter", sans-serif; }
+.composer textarea{flex:1;min-width:0;field-sizing:content}
+.chat-log{min-height:0}
+.read-status{font:var(--caption);color:var(--text-muted);overflow-wrap:anywhere}
+.chat-error{font:var(--small);padding:12px;color:#962e24}
+.dev{overflow:auto;height:100dvh;padding:5vw;background:var(--page-soft)}
+.dev h1{font-size:26px;margin-bottom:24px}
+.dev article{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:14px}
+.dev summary{cursor:pointer;font:var(--body)}
+.dev p{margin:8px 0;font:var(--small);overflow-wrap:anywhere}
+.dev input{max-width:350px;margin-right:8px}
+.dev meter{width:120px;margin-right:8px}
+
+.steps li > span:last-child, .steps .src span { min-width:0; overflow-wrap:anywhere; }
+@media (max-width: 600px) {
+  .utility-bar a:nth-child(n+3) {display:none}
+  .workspace-bar {gap:8px; padding-inline:12px}
+  .workspace-bar .concept, .workspace-bar .reset-demo {white-space:nowrap; font-size:11px}
+  .workspace-bar .concept {margin-left:auto}
+  .intro-mode .resources-toggle {display:none}
+  .chat-intro .intro-tile {padding:10px}
+  .chat-intro .chat-log {padding:14px}
+  .chat-intro .intro-offer {gap:10px}
+}
+
+.guidance-warning {margin:12px 0; overflow-wrap:anywhere}
+.guidance-warning strong {display:block;margin-bottom:4px}
+
+.coach-draft > span {min-width:0;overflow-wrap:anywhere}
+.coach-draft .link {flex:none}
+.case-progress {display:block;color:var(--text-muted);font:var(--caption);margin-top:3px}
+.case-evidence section {min-width:0;overflow-wrap:anywhere}
+.case-evidence dl,.case-evidence dd,.case-evidence ol {margin:0;padding:0}
+.case-evidence dl > div {padding:12px 0}
+.case-evidence dl > div + div {border-top:1px solid var(--line-soft)}
+.case-evidence dt {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;justify-content:space-between;font-size:13px;font-weight:600}
+.case-evidence dd {margin-top:4px;font:var(--small);white-space:pre-wrap}
+.case-evidence small {font:var(--caption);color:var(--text-muted)}
+.case-evidence p {line-height:1.55}
+.case-evidence p+p {margin-top:6px}
+.case-next {padding:10px 12px;border-radius:8px;background:var(--page-soft)}
+.case-source {margin-top:8px}
+.case-source small {display:block;margin-top:3px}

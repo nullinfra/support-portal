@@ -1,0 +1,36 @@
+---
+type: How-to
+sources: [{resource: "https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/build_ai_powered_apps/agentic_apps_in_odc/tools_and_connectors/prebuilt_connectors/"}]
+---
+
+# Prebuilt connectors
+
+Prebuilt connectors integrate external services without requiring you to host a custom MCP server. Each connector provides guided setup, authentication, and validation. After you create a connection and import selected tools (server actions), they are available in any app or agent.
+
+## Available connectors
+
+The list below shows currently supported prebuilt connectors. Additional connectors may be added.
+
+| Service | Description | Notes |
+| --- | --- | --- |
+| **SerpAPI** | Access structured search engine results (web, news, shopping) for retrieval, enrichment, or grounding. | Requires a SerpAPI account and API key. |
+
+## Create a connection
+
+In ODC Portal, go to **Integrate > Connections** and create a connection. Select a connector (for example, SerpAPI). Provide required authentication (API key). Test and save the connection.
+
+### Import tools
+
+Select **Import** and choose only the tools (server actions) you need. Optionally rename them. Imported tools appear in ODC Studio as server actions.
+
+ODC validates each tool's JSON schema during import. A tool imports as a server action when its inputs are supported. Output fields ODC can type arrive as typed values. Other output fields are typed as text and carry a JSON-formatted string at runtime. Refer to [Unsupported structures](unsupported-structures.md) for the patterns and how to fix them.
+
+## Use tools in apps and agents
+
+Add the imported tools as dependencies in ODC Studio. Invoke them in server logic or in an agent’s **Call Agent** element. Map required inputs (such as query text) and implement error handling. Common cases include invalid or expired key, empty results, or rate limit exceeded.
+
+## Related topics
+
+* [External tools overview](intro--odc-tools.md)
+* [Custom MCP servers](mcp-connectors.md)
+* [Unsupported structures](unsupported-structures.md)

@@ -1,0 +1,23 @@
+---
+type: How-to
+sources: [{resource: "https://success.outsystems.com/documentation/11/integration_with_external_systems/soap/consuming_soap_web_services/refresh_a_soap_web_service/"}]
+---
+
+# Refresh a SOAP Web Service
+
+To change the services consumed from a SOAP Web Service or to modify the list of consumed methods, refresh the service in Service Studio:
+
+1. In the **Logic** tab, open the **Integrations** folder.
+
+1. Under **Integrations** > **SOAP**, right-click the SOAP Web Service you want to refresh and select **Refresh SOAP Web Service...**.
+
+1. Confirm the URL or local file path for the WSDL, and then click **Select methods**. Service Studio re-reads the WSDL and displays a selectable list of available methods to consume.
+
+1. Select all methods you want to consume. Note that:
+
+    * The list of methods you select replaces the list you consumed previously; be sure to select all methods you want to consume, even if they haven't changed.
+    * Refreshing does NOT wipe out authentication and On Before Request settings. These settings are not impacted when.
+    * Methods no longer in the WSDL have an **(Deleted)** label; these will no longer exist in the service.
+    * New methods include a **(New)** label.
+
+1. Click **Confirm** to consume the selected methods.

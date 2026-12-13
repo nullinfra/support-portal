@@ -1,0 +1,8 @@
+node_modules
+.git
+.env*
+.portal-db*
+frontend/dist
+knowledge
+*.png
+tests

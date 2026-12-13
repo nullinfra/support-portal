@@ -1,0 +1,70 @@
+---
+type: Navigation
+---
+
+# Extensions
+- hw [1-Click Publish the Extension](integrations/extension-1-cp.md): Extension life cycle
+- hw [Action Parameters](integrations/action-parameter--product-managing-extensions.md): Explore how to manage action parameters in OutSystems 11 (O11) using the…
+- hw [Action Parameters Editor](integrations/action-parameters.md): Action parameters
+- hw [Add an Action](integrations/action-add.md): Action properties; Define extension elements
+- hw [Add an Entity](integrations/entity-add.md): Extension life cycle
+- hw [Code the Extension](integrations/extension-code.md): Extension life cycle; Extension source files; Update source code
+- hw [Connect to an environment](integrations/server-connect.md): Requires users to connect to an environment in Integration Studio to perform…
+- hw [Create an Extension](integrations/extension-create.md): Define extension elements; Extension life cycle
+- hw [Define Extension Actions](integrations/action-define.md): Define extension elements; Import assembly actions
+- hw [Define Extension Entities](integrations/entity-define.md): Define extension elements
+- hw [Define Extension Structures](integrations/structure-define.md): Define extension elements
+- hw [Define Resources](integrations/resource-define.md): Explore how to define and manage resources in OutSystems 11 (O11) using…
+- hw [Define the Extension Elements](integrations/extension-define.md): Define extension elements
+- hw [Download an Extension](integrations/extension-download.md): Download version window; Download window
+- hw [Edit Extension Source Code](integrations/extension-code-edit.md): Update source code
+- hw [Entity Attributes](integrations/entity-attribute.md)
+- hw [Extend Logic with Your Own Code](integrations/intro--product-getting-started.md): Extension life cycle
+- hw [Extension Life Cycle](integrations/intro--product-extension-life-cycle.md)
+- hw [How to access legacy data from Lotus Notes / Domino applications](integrations/faq--howtos-lotus-notes.md): Access Lotus Notes data
+- hw [How to consume a Web Service in Integration Studio](integrations/faq--howtos-consume-webservice-integration-studio.md): Consume via extension
+- hw [How to create reports using HTML2PDF](integrations/report-html-pdf-ff.md): Create PDF report HTML2PDF; Prevent PDF table rows breaking across pages; Set up HTML2PDF component
+- hw [How to parse XML files with XPath expressions](integrations/faq--howtos-parse-xml.md): Parse XML XPath
+- hw [How to use .NET Standard libraries in OutSystems extensions](integrations/faq--howtos-use-netstandard-lib-extension.md): Use .NET Standard library
+- hw [How to use regular expressions in OutSystems](integrations/faq--howtos-regular-expressions.md): Extract GUID with regex; Regex text search/replace; Validate GUID with regex
+- hw [Import Actions from .NET Assembly](integrations/net-assembly-import-action--product-managing-extensions.md): Learn to import .NET assembly actions into OutSystems 11 (O11) using a…
+- hw [Import Web Services from a .NET Assembly](integrations/net-assembly-import-web-service.md): Explore how OutSystems 11 (O11) facilitates the import of .NET assembly-based Web…
+- hw [Migrate from ardoPostgreSQL to supported PostgreSQL connector](integrations/faq--howtos-migrate-postgresql.md): Choose connector option; Migrate DB connector
+- hw [Update the Extension Source Code](integrations/extension-update-source-code.md): Update source code
+- hw [Use the Extension in a Module](integrations/extension-use.md): Use extension in module
+- hw [Verify the Extension](integrations/extension-verify.md): Verify extension definition
+- hw [Verify the Extension Definition](integrations/extension-verify-definition.md): Verify extension definition
+- ab [1-Click Publish Window](integrations/extension-1-cp-window.md)
+- ab [Action Editor](integrations/action--product-editor.md): Action parameters; Action properties; Review action import
+- ab [Action Parameter Properties](integrations/action-parameter--product-element-property.md): Parameter properties
+- ab [Action Properties](integrations/action--product-element-property.md)
+- ab [Compile the Extension](integrations/extension-compile.md): Compile extension
+- ab [Download from Server Window](integrations/extension-download-window.md): Download window
+- ab [Download Version from Server Window](integrations/extension-download-version-window.md): Download version window
+- ab [Edit Menu](integrations/intro--product-edit.md): Edit menu operations
+- ab [Element Properties Reference](integrations/intro--product-element-property.md): Element property lookup
+- ab [Entity Editor](integrations/entity.md): Entity editor properties
+- ab [Extension Editor](integrations/extension--product-editor.md): Open extension editor
+- ab [Extension Properties](integrations/extension--product-element-property.md): Element property lookup
+- ab [Extension Source Files](integrations/extension-source-files.md)
+- ab [Extensions](integrations/extension--product-getting-started.md): Define extension elements
+- ab [Imported Actions Properties](integrations/net-assembly-import-action--product-element-property.md): Import assembly actions
+- ab [Integration Studio](integrations/workspace.md): Studio workspace layout
+- ab [Integration Studio Editors](integrations/intro--product-editor.md): Integration Studio basics
+- ab [Integration Studio Menus](integrations/intro--product-menu.md): Explore the features and functionalities of Integration Studio in OutSystems 11 (O11)…
+- ab [Managing Extensions](integrations/intro--product-managing-extensions.md): Explore how OutSystems 11 (O11) manages extensions efficiently in this detailed guide.
+- ab [Multi-tab Editors](integrations/multi-tab-editors.md): Manage multi-tab editors
+- ab [Multi-tree Navigator](integrations/multi-tree-navigator.md)
+- ab [Naming Elements in Integration Studio](integrations/element-naming.md): Element naming
+- ab [Options Window](integrations/options.md): Configure application comparison; Configure proxy auth; Configure .NET SDK options
+- ab [Resource Editor](integrations/resource--product-editor.md): Check import details; Compare resource template; Configure deploy action
+- ab [Resource Properties](integrations/resource--product-element-property.md): Element property lookup
+- ab [Resources Tree](integrations/resources-tree.md): Manage resources
+- ab [Select Server Window](integrations/server-select-window.md)
+- ab [Structure Attribute Properties](integrations/structure-attribute.md): Structure attr properties
+- ab [Structure Editor](integrations/structure--product-editor.md): Structure element properties
+- ab [Submit Feedback Window](integrations/submit-feedback.md): Help menu operations
+- ab [Supported Configurations for Import Actions from .NET Assembly](integrations/net-assembly-import-action-configurations.md): Import assembly actions
+- ab [Toolbar](integrations/toolbar.md): Studio toolbar buttons
+- ab [Verify Window](integrations/extension-verify-window.md)
+- ab [View Menu](integrations/view.md): View menu operations

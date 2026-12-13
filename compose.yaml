@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: portal
+      POSTGRES_DB: portal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local database password in .env}
+    volumes:
+      - portal-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal -d portal"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  portal:
+    build: .
+    ports: ["127.0.0.1:4100:4100"]
+    volumes:
+      - ./knowledge:/app/knowledge:ro
+    environment:
+      PGHOST: db
+      PGUSER: portal
+      PGDATABASE: portal
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      MODEL_MODE: ${MODEL_MODE:-mock}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
+      DEV_TOKEN: ${DEV_TOKEN:-}
+      PRICE_INPUT_CACHE_HIT_PER_M: ${PRICE_INPUT_CACHE_HIT_PER_M:-}
+      PRICE_INPUT_CACHE_MISS_PER_M: ${PRICE_INPUT_CACHE_MISS_PER_M:-}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  portal-data: {}

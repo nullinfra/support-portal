@@ -1,0 +1,14 @@
+---
+type: How-to
+sources: [{resource: "https://success.outsystems.com/documentation/outsystems_developer_cloud/integration_with_external_systems/integrate_with_external_data_sources_using_data_fabric/create_connections_to_external_data_sources/mysql_connection_considerations/"}]
+---
+
+# MySQL connection considerations
+
+Review the following consideration for a MySQL connection, which covers how MySQL's Timestamp data type interacts with null value handling. For information about creating or editing the connection, refer to [Create connections to external data sources](create-connection-external-data.md).
+
+## Timestamp null handling
+
+MySQL's Timestamp data type starts at `1970-01-01 00:00:01`. To prevent conflicts when converting MySQL's Timestamp attributes to DateTime in OutSystems, enable the **Overwrite database NULL values** option in the Null behavior configuration. This way, all OutSystems DateTime attributes default to the same minimum value of `1970-01-01 00:00:01`.
+
+For more information about configuring null value handling, refer to [Handle null values](handle-null-values.md).

@@ -1,0 +1,23 @@
+---
+type: Error Code
+x-os-platform: [o11]
+sources: [{resource: "https://success.outsystems.com/support/errors/case_management_framework_errors/os_cmfr_gen_00023/"}]
+---
+
+# OS-CMFR-GEN-00023
+
+## Error message
+
+`We couldn't find <record> with the Id <identifier-value>.`
+
+## Cause
+
+While executing a create or update action, the Case Management framework wasn't able to find the record that the identifier passed as the input reference.
+
+## Impact
+
+The Case Management framework wasn't able to successfully execute the action.
+
+## Recommended action
+
+Verify if the values that are being passed as input to the Case Management framework action are correct. Use Service Studio's Debugger to check the input parameter's value at the time of execution.

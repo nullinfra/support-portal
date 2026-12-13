@@ -1,0 +1,12 @@
+---
+type: Reference
+sources: [{resource: "https://success.outsystems.com/documentation/11/reference/outsystems_language/interfaces/navigating_in_the_application/block/"}]
+---
+
+# Block
+
+Reusable screen part that can implement its own logic.
+
+## Properties
+
+<table><thead><tr><th>Name</th><th>Description</th><th>Mandatory</th><th>Default value</th><th>Observations</th></tr></thead><tbody><tr><td>Name</td><td>Identifies an element in the scope where it is defined, like a screen, action, or module.</td><td>Yes</td><td></td><td></td></tr><tr><td>Description</td><td>Text that documents the element.</td><td></td><td></td><td>Useful for documentation purpose.<br/>The maximum size of this property is 2000 characters.</td></tr><tr><td>Public</td><td>Set to Yes to allow the element to be added as dependency by other modules.</td><td>Yes</td><td>No</td><td></td></tr><tr><td>Icon</td><td>Picture to be displayed to help identify this element.</td><td>Yes</td><td></td><td></td></tr><tr><td>Original Name</td><td>Name of the element as defined in the module which implements it (producer module). This property is read-only.</td><td>Yes</td><td></td><td>This property is only visible for referenced elements.</td></tr><tr><th colspan="5">Advanced</th></tr><tr><td>Style Sheet</td><td>Style sheet associated with this element.</td><td></td><td></td><td>Click on "..." to edit the property value.</td></tr><tr><th colspan="5">Events</th></tr><tr><td>On Initialize</td><td>Action to be executed before the block is rendered.</td><td></td><td></td><td></td></tr><tr><td>On Ready</td><td>Action to be executed after the static content of this element is rendered. The data may not be available at this moment.</td><td></td><td></td><td></td></tr><tr><td>On Render</td><td>Action to be executed when this screen/element is completely rendered and after a change in a variable, aggregate or data action of the screen/element.</td><td></td><td></td><td></td></tr><tr><td>On Destroy</td><td>Action to be executed when this element will be removed from the DOM.</td><td></td><td></td><td></td></tr><tr><td>On Parameters Changed</td><td>Action to be executed when the value of an input parameter of this element changes.</td><td></td><td></td><td></td></tr><tr><th colspan="5">Required Scripts</th></tr><tr><td>Required Script</td><td>Script(s) required by the element.</td><td></td><td></td><td></td></tr></tbody></table>

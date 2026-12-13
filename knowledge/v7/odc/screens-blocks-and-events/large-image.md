@@ -1,0 +1,22 @@
+---
+type: Troubleshooting Guide
+sources: [{resource: "https://success.outsystems.com/documentation/outsystems_developer_cloud/monitoring_and_troubleshooting_apps/manage_technical_debt_in_odc/performance_findings/large_image/"}]
+---
+
+# Large image
+
+Large images are included in the app.
+
+## Impact
+
+Large images have different kinds of impact on an app. When large images are used on a screen, they need to be fetched from the server, increasing bandwidth usage and request processing time in the browser. On the development side, an app with large images takes longer to be saved and published, consuming additional bandwidth when uploaded or downloaded from the server.
+
+## Why is this happening?
+
+There are large images contained in the app, increasing bandwidth usage and processing time.
+
+## How to fix
+
+Reduce the size of images to the minimum needed to be correctly displayed to the user (below 150KB for mobile apps, and 500KB for web apps). Reduce the image's resolution to a maximum of 1024px. Simply setting their width/height to lower values will not reduce the bandwidth fetch of the image from the server. Consider having big images as external resources not contained inside the app itself.
+
+For more information, refer to the [best practice for optimizing image sizes](best-practices-screens.md#image-size).

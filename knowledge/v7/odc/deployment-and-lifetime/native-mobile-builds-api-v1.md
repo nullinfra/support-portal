@@ -1,0 +1,9 @@
+---
+type: Reference
+sources: [{resource: "https://success.outsystems.com/documentation/outsystems_developer_cloud/odc_rest_apis/api_references/native_mobile_build_api/"}]
+---
+
+# Native mobile build API
+
+<rapi-doc spec-url = 'resources/native-application-orchestration-service-api-v1.json' theme = 'light' nav-bg-color = '#fff' show-header = 'false' show-info = 'true' allow-authentication ='false' allow-server-selection = 'true' default-api-server = 'https://{odc-portal-domain}/api/native-mobile-builds/v1' allow-api-list-style-selection ='false' render-style = 'view' layout = 'column' show-method-in-nav-bar = 'as-plain-text' use-path-in-nav-bar = 'true' allow-spec-file-download = 'true' show-side-nav = 'true' allow-try='false' regular-font = 'NotoSans' primary-color = '#242320' bg-color = '#fff' text-color = '#4D4D49' mono-font = 'monospace' allow-schema-description-expand-toggle = 'false' schema-style = 'tree' schema-description-expanded = 'true' default-schema-tab = 'schema'>
+</rapi-doc>

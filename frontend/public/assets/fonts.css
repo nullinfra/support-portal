@@ -1,0 +1,3 @@
+/* Latin subsets, variable 400-700. SIL OFL 1.1: licences/OFL-inter.txt, licences/OFL-notosans.txt */
+@font-face { font-family: Inter; font-weight: 400 700; font-display: swap; src: url("fonts/inter.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-weight: 400 700; font-display: swap; src: url("fonts/notosans.woff2") format("woff2"); }

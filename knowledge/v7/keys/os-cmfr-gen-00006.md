@@ -1,0 +1,23 @@
+---
+type: Error Code
+x-os-platform: [o11]
+sources: [{resource: "https://success.outsystems.com/support/errors/case_management_framework_errors/os_cmfr_gen_00006/"}]
+---
+
+# OS-CMFR-GEN-00006
+
+## Error message
+
+`The number of minutes must be greater than or equal to zero.`
+
+## Cause
+
+While trying to execute the **Calendar_GetEndDate** action, the Case Management framework detected that the **Minutes** input parameter value was set to a value below zero.
+
+## Impact
+
+The Case Management framework wasn't able to successfully execute the action.
+
+## Recommended action
+
+Make sure that the **Minutes** value is set to a value equal to or greater than zero. Use Service Studio's Debugger to check the input parameter's value at the time of execution.

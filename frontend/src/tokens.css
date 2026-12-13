@@ -1,0 +1,88 @@
+/* Sources: S support home, A support article, D docs home, U OutSystems UI 3.0 stories. ? = portal use unconfirmed. */
+:root {
+  --font-ui: Inter, Arial, Helvetica, sans-serif; /* A D U */
+  --font-header: "Noto Sans", Arial, Helvetica, sans-serif; /* S A D */
+  --header-bg: #0f0e0b; /* S A D */
+  --header-top-bg: #242320; /* S A D */
+  --header-text: #dedfe4; /* S A D */
+  --brand: #f22800; /* D variable; logo is an image, its red is unmeasured */
+  --header-active: #f85e40; /* A underline */
+  --page: #ffffff; /* A D */
+  --page-soft: #f8f9fa; /* A D */
+  --fill: #f1f3f5; /* A icon button */
+  --line-soft: #e9ecef; /* D card */
+  --line: #dee2e6; /* A */
+  --line-nav: #ced4da; /* A menu */
+  --line-field: #6a7178; /* D field */
+  --line-field-hover: #272b30; /* D */
+  --line-field-focus: #101213; /* D */
+  --line-table: #d0d7df; /* U ? */
+  --text-heading: #151516; /* A D */
+  --text-strong: #272b30; /* A D */
+  --text: #4f575e; /* A D */
+  --text-muted: #6a7178; /* D */
+  --on-dark: #ffffff; /* S A D */
+  --action: #101213; /* D primary button */
+  --action-hover: #363838; /* D hover pixel */
+  --outline-hover: #ebebeb; /* D hover pixel, on white */
+  --fill-hover: #c0c2c4; /* A hover pixel */
+  --disabled-veil: rgba(255, 255, 255, 0.6); /* U ? */
+  --header-hover: #222b34; /* A menu hover */
+  --nav-hover: #f1f3f5; /* A menu hover */
+  --link: #4d4ae6; /* A */
+  --focus: #4d4ae6; /* D A focus outline */
+  --focus-button: 1px dotted var(--focus); /* D A, offset 1px */
+  --focus-card: 2px solid var(--focus); /* D, offset 2px */
+  --nav-active-bg: #eaf3eb; /* A */
+  --nav-active-line: #4db661; /* A */
+  --info: #0093d0; /* D */
+  --info-bg: #e5f5fc; /* A */
+  --info-line: #b2dff1; /* A */
+  --success: #207630; /* D */
+  --success-bg: #eaf3eb; /* D */
+  --success-line: #cae9d0; /* D */
+  --warning: #8b4300; /* D */
+  --warning-bg: #fdf6e5; /* D */
+  --warning-line: #ffe0b2; /* D */
+  --error: #a60000; /* D */
+  --error-bg: #fceaea; /* D */
+  --error-line: #f4bcbc; /* D */
+  --display: 700 36px/45px var(--font-ui); /* D h1 */
+  --h1: 700 28px/35px var(--font-ui); /* A */
+  --h2: 700 26px/32.5px var(--font-ui); /* A */
+  --card-title: 700 22px/27.5px var(--font-ui); /* D */
+  --body: 400 16px/24px var(--font-ui); /* A D */
+  --small: 400 14px/21px var(--font-ui); /* D */
+  --button: 700 14px/20px var(--font-ui); /* A */
+  --caption: 500 12px/18px var(--font-ui); /* A menu */
+  --nav: 400 16px/25.6px var(--font-header); /* S A D */
+  --nav-top: 400 12px/18.7px var(--font-header); /* S A D */
+  --s1: 4px; /* D */
+  --s2: 8px; /* D */
+  --s3: 12px; /* A D */
+  --s4: 16px; /* D */
+  --s6: 24px; /* D */
+  --s8: 32px; /* D */
+  --s10: 40px; /* D */
+  --s12: 48px; /* D */
+  --r-menu: 6px; /* S A D */
+  --r: 8px; /* A D */
+  --r-card: 16px; /* D */
+  --r-pill: 999px; /* U ? */
+  --shadow-menu:
+    0 1px 4px rgba(10, 20, 30, 0.15), 0 6px 12px rgba(10, 20, 30, 0.13); /* S A D */
+  --shadow-card-hover: 4px 4px 16px #e9ecef; /* D */
+  --shadow-modal:
+    0 15px 48px rgba(0, 0, 0, 0.18), 0 3px 12px rgba(0, 0, 0, 0.12); /* U ? */
+  --scrim: rgba(0, 0, 0, 0.25); /* U ? */
+  --speed: 200ms; /* D */
+  --control: 40px; /* D U */
+  --control-s: 32px; /* A */
+  --row: 64px; /* U ? */
+  --top-bar: 34px; /* S A D */
+  --main-bar: 72px; /* S A D */
+  --container: 1110px; /* S D */
+  --side: 364px; /* A */
+  --aside: 260px; /* A */
+  --icon: 20px; /* ? */
+}

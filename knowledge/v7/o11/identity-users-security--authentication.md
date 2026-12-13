@@ -1,0 +1,51 @@
+---
+type: Navigation
+---
+
+# Authentication
+- fx [Application is not present in the Users app](identity-users-security/app-not-in-users.md): Users app visibility
+- fx [Configure Microsoft Entra authentication](identity-users-security/configure-azuread.md): Explore how to configure Microsoft Entra ID (formerly Azure AD) authentication for…
+- fx [Configure Okta Authentication](identity-users-security/configure-okta.md): Learn how to configure Okta authentication for end users in OutSystems 11…
+- fx [Configure SAML 2.0 Authentication](identity-users-security/configure-saml.md): Map IdP groups; Troubleshoot SAML errors
+- fx [End users authentication](identity-users-security/intro--product-end-user-authentication.md): Auth methods overview; End-user login flow; User data sync
+- fx [Issues logging in with Integrated Authentication in Internet Explorer or Edge](identity-users-security/problems-logging-integrated-auth.md): Fix WIA Negotiate Login
+- fx [Too many failed login attempts - causes and resolution for IT users and end users](identity-users-security/too-many-failed-login.md): Diagnose failed login block; Unblock user after failed logins
+- fx [Unblock access to Users app](identity-users-security/reset-users-auth-preferences.md): Users app lockout
+- fx [Understanding the difference between Service Center logins and Users login - IT Users vs Application Users](identity-users-security/it-users-vs-app-users.md): IT vs App Users; Login provider mismatch
+- fx [Windows Integrated Authentication login popup keeps showing for end users](identity-users-security/wia-popup-shows.md): Fix recurring WIA popup
+- hw [Access the Users app](identity-users-security/accessing-users.md): Manage end-user roles and access in OutSystems 11 (O11) using the Users…
+- hw [Add and Delete End Users](identity-users-security/add-delete-users.md): Learn how to manage end user accounts in OutSystems 11 (O11) using…
+- hw [Authentication using an external identity provider](identity-users-security/external-idp-authentication-provider.md): Supports authentication using an external identity provider for management consoles, Service Studio,…
+- hw [Classify Users as Internal Users](identity-users-security/classify-internal-users.md): Configure user domains
+- hw [Configure Active Directory authentication](identity-users-security/configure-active-directory.md): This article provides a guide on configuring Active Directory authentication in OutSystems…
+- hw [Configure app authentication](identity-users-security/configure-authentication.md): Auth cache and session extension; Authentication cookie login state; Configure auth settings
+- hw [Configure LDAP Authentication](identity-users-security/configure-ldap.md): Explore LDAP authentication configuration options for OutSystems 11 (O11) applications, including connections…
+- hw [Configure the Administrator user of the Users app](identity-users-security/configure-admin.md): Requires configuration of the Administrator user for the Users app to set…
+- hw [Configuring Active Directory Federation Services as external identity provider](identity-users-security/external-idp-adfs.md): Configure AD FS IdP
+- hw [Configuring IT Users Authentication with External IdP via OpenId Connect](identity-users-security/external-idp-configure.md): Configure OIDC IdP
+- hw [Configuring LifeTime authentication](identity-users-security/external-idp-lifetime.md): Change authentication provider; Local administrator setup; Map users from external systems
+- hw [Configuring Microsoft Entra authentication](identity-users-security/external-idp-azure.md): Configure Microsoft Entra IdP
+- hw [Configuring Okta authentication](identity-users-security/external-idp-okta.md): Configure OIDC IdP
+- hw [Configuring PingFederate as an external identity provider](identity-users-security/external-idp-pingfederate.md): Configure PingFederate OIDC; PingFederate LDAP store; PingFederate OIDC clients
+- hw [Customize Groups](identity-users-security/customizing-groups.md): Build custom group management; Enable custom group management
+- hw [Feature toggle in OutSystems](identity-users-security/feature-flags.md): Manage end-user roles; Create app role
+- hw [Generic external identity provider supporting OIDC](identity-users-security/external-idp-general.md): Configure OIDC IdP
+- hw [Grant and Revoke End User Roles](identity-users-security/end-user-roles.md): Manage end-user roles
+- hw [How to add extra logic to Users' login](identity-users-security/faq--howtos-users-login-extra.md): Extend login validation
+- hw [How to integrate Auth0 with OutSystems](identity-users-security/ext-jj-auth0.md): External IDPs - Auth0
+- hw [How to map Active Directory Groups to OutSystems Roles](identity-users-security/faq--howtos-map-ad-groups-outsystems-roles.md): Map AD Groups to Roles; Sync AD roles schedule
+- hw [Manage end users and organize roles using groups](identity-users-security/groups.md): Assign application roles to an O11 group; Manage end-user group membership; Create an O11 end-user group
+- hw [Persistent Login](identity-users-security/persistent-login.md): Authentication cookie login state; Configure auth settings
+- hw [Protection against brute force attacks](identity-users-security/protection-against-brute-force-attacks.md): App brute force config; IT brute force config; Unblock user after failed logins
+- hw [Single sign-on](identity-users-security/single-sign-on.md): Explore how OutSystems 11 (O11) enables default single sign-on capabilities across applications…
+- hw [Social Login Plugin](identity-users-security/intro--product-social-login.md): Social login flow; Social login response; Social login setup
+- hw [Updating the login and logout flows of your Mobile App to support SAML 2.0](identity-users-security/update-mobile-app-flows.md): Mobile SSO login flow; Mobile SSO logout flow
+- hw [Updating the login and logout flows of your Reactive Web App to support SAML 2.0](identity-users-security/update-reactive-app-flows.md): Update reactive SAML
+- hw [Updating the logout flow of your Traditional Web App to support SAML 2.0](identity-users-security/update-trad-web-app-flows.md): Update SAML login link; Update SAML logout flow
+- ab [Implement an Authentication Plugin](identity-users-security/implement-an-authentication-plugin.md): Auth plugin methods; Auth plugin structures; SOAP auth plugin
+- ab [Integrated Authentication](identity-users-security/integrated-authentication.md): Integrated authentication; Windows auth actions
+- ab [IT Users Integration with External IdP via OpenId Connect](identity-users-security/intro--product-external-idp.md): External IdP flow exceptions; IT Users external IdP login flow; IT Users external IdP OIDC overview
+- ab [outsystems.api.requestInfo API](identity-users-security/outsystems-api-requestinfo-api.md): Request and session info
+- ab [PlatformPasswordUtils API](identity-users-security/platformpasswordutils-api.final.md): Password utility actions
+- ab [Social Login Plugin - Reference Page](identity-users-security/social-login-ref.md): Explore the Social Login plugin functionalities and error handling for OutSystems 11…
+- ab [User management](identity-users-security/intro--product-user-management.md): Understand user providers

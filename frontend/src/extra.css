@@ -1,0 +1,121 @@
+/*
+ * The few portal pieces the concept has no style for, in the concept's tokens. Scoped by ui/build.mjs
+ * like the concept's CSS: `:root` here means the portal root.
+ */
+
+/* The portal fills the window over the harness frame (decision 17); harness dialogs (z-index 70
+   and up) still show above it. */
+:root {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+.sp-frame {
+  width: 100%;
+}
+
+/* Opening the Session. */
+.sp-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sp-loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s3);
+  font: var(--small);
+  color: var(--text-muted);
+}
+
+/* The intro block above the embedded chat: it takes the room while the offer shows; once the
+   first message is sent, the embedded chat (which shows it) takes over. */
+.chat-log.sp-intro-log {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.intro-sent .chat-log.sp-intro-log {
+  flex: 0 0 auto;
+  padding-bottom: 0;
+}
+
+/* The first screen has no greeting bubble: the offer starts at the top, not indented under an avatar. */
+.chat-log.sp-intro-log .intro-offer {
+  margin: 0;
+}
+
+/* The check after a guidance step: its own block, so the question does not run into the steps. */
+.sp-verify {
+  margin-top: var(--s6);
+  padding: var(--s4) var(--s6) var(--s6);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--link);
+  border-radius: var(--r);
+  background: var(--page-soft);
+}
+.sp-verify-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0 0 var(--s2);
+  font: var(--caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.sp-verify-q {
+  margin: 0 0 var(--s4);
+  font: var(--body);
+  font-weight: 700;
+  color: var(--text-heading);
+}
+.sp-verify .opts {
+  margin-top: 0;
+}
+
+/* Text that keeps the agent's line breaks. */
+.sp-pre-line {
+  white-space: pre-line;
+}
+
+/* The pages the agent read, under the useful docs. */
+.sp-read {
+  margin: var(--s6) 0 0;
+  padding: var(--s3) var(--s4) var(--s4);
+  border-top: 1px solid var(--line-soft);
+  font: var(--caption);
+  color: var(--text-muted);
+}
+.sp-read summary {
+  cursor: pointer;
+  color: var(--link);
+}
+.sp-read ul {
+  list-style: none;
+  padding: 0;
+  margin: var(--s2) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.sp-read li {
+  display: flex;
+  flex-direction: column;
+}
+.sp-read a {
+  color: var(--text-strong);
+}
+.sp-read small {
+  word-break: break-all;
+}
+
+/* The send row's button and note, as one group the violet cue can ring evenly (StepCard's CUE). */
+.send-cta {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}

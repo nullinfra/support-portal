@@ -1,0 +1,24 @@
+---
+type: Error Code
+sources: [{resource: "https://success.outsystems.com/support/errors/mabs_errors/os_mabs_plg_40019/"}]
+---
+
+# OS-MABS-PLG-40019
+
+## Error message
+
+`<plugin_name>`
+
+## Cause
+
+This error occurs when a Forge plugin isn't compatible with a specific MABS version (MABS 8.0 or higher). The **&lt;plugin_name&gt;** refers to the plugin name on Forge.
+
+## Impact
+
+Users can't generate the application package.
+
+## Recommended action
+
+Update your Forge plugin version, preferably to the latest version. Check the [plugin’s documentation](https://success.outsystems.com/Documentation/11/Extensibility_and_Integration/Mobile_Plugins) for more information.
+
+If the problem persists, create a case with [OutSystems support](https://www.outsystems.com/support/portal/open-support-case?ErrorCode=OS-MABS-PLG-40019).

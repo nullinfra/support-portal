@@ -1,0 +1,53 @@
+---
+type: Error Code
+x-os-platform: [odc]
+sources: [{resource: "https://success.outsystems.com/documentation/outsystems_developer_cloud/errors/external_libraries_sdk_errors/os_elg_modl_05006/"}]
+---
+
+# OS-ELG-MODL-05006
+
+## Error message
+
+`No class implementing the interface decorated with OSInterface '<InterfaceName>' found in your file.`
+
+## Cause
+
+The error occurs because there is no class implementing the `OSInterface`-decorated interface in the project code.
+
+## Impact
+
+You must fix this error in your C# project before you can publish the external library. Once you've fixed it, you must create and upload a new ZIP file.
+
+## Recommended action
+
+Create a class that implements the interface decorated with `OSInterface`.
+
+For example, suppose you have the following code with an interface decorated with `OSInterface`, but no class is implementing it:
+
+    [OSInterface(Name = "MyLibrary")]
+    public interface IMyLibrary
+    {
+        // Some methods
+    }
+
+To resolve the error, add a class that implements the interface:
+
+    [OSInterface(Name = "MyLibrary")]
+    public interface IMyLibrary
+    {
+        // Some methods
+    }
+
+    public class MyLibrary : IMyLibrary
+    {
+        public MyLibrary()
+        {
+            // Constructor logic
+        }
+
+        // Interface methods
+    }
+
+Now, there is a class (`MyLibrary`) implementing the OSInterface-decorated interface (`IMyLibrary`), and the error should be resolved.
+
+If the problem persists, create a case with [OutSystems Support](https://www.outsystems.com/support/portal/open-support-case?ErrorCode=OS-ELG-MODL-05006).

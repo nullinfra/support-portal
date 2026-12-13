@@ -1,0 +1,7 @@
+/* The concept was designed on browser defaults (Tailwind preflight omitted). Inside the portal, undo
+   whatever the harness page sets, so only the browser's defaults and the concept's rules apply. SVG
+   keeps its presentation attributes. Imported first, at the lowest specificity the scoping gives,
+   so every concept rule wins a tie with it. */
+:where(*:not(svg, svg *)) {
+  all: revert;
+}

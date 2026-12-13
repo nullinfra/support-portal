@@ -1,0 +1,18 @@
+---
+type: Error Code
+sources: [{resource: "https://success.outsystems.com/documentation/11/reference/errors_and_warnings/warnings/outdated_subscriber_warning/"}]
+---
+
+# Outdated Subscriber Warning
+
+Message
+: `This module is no longer a User Provider. Subscriber module '<module>' is outdated.`
+
+Cause
+: Your module is being used as User Provider of `<module>` and the Is User Provider property of your module is set to 'No'.
+
+Recommendation
+: Do one of the following:
+
+    * Set the Is User Provider property of your module to 'Yes'.
+    * Change the User Provider module property of the `<module>`.

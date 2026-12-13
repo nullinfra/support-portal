@@ -1,0 +1,51 @@
+{
+  "description": "The scripted engineer (decision 9). When a case is sent, the first rule whose conditions hold supplies the timed replies. Conditions read the sent case: `any` is a list of patterns matched against the case text (fields, summary, tried, unknowns, asks), lower-cased; `fields` compares exact field values. $caseId and $engineer are replaced in the text. Ported from front-end-react/src/domain/flows.js, guided.js and vpn.js.",
+  "engineer": "Ada Brandt",
+  "rules": [
+    {
+      "id": "nested-block-to-rnd",
+      "any": ["nested", "inside another block"],
+      "replies": [
+        { "afterMs": 4000, "status": "In progress", "text": "Thanks, I have what I need. I'm reproducing it with the nested block now." },
+        { "afterMs": 9000, "status": "With R&D", "handoff": true, "text": "I've passed this to R&D with your corrected setup, your reported attempts and results, and the unanswered questions. Nothing more is needed from you." }
+      ]
+    },
+    {
+      "id": "vpn-hourly",
+      "all": ["vpn|tunnel"],
+      "any": ["hour", "phase 2"],
+      "replies": [
+        { "afterMs": 4000, "status": "In progress", "text": "Hi, I'm Ada from Global Support. I'm looking at your tunnels from our side now." },
+        { "afterMs": 9000, "status": "Waiting for you", "text": "Our side shows the drops line up with the Phase 2 rekey every 60 minutes. The 51-minute lifetime is the right fix, so your network team can go ahead. Tell me when it's applied and I'll watch the next hour.", "actions": ["reply"] }
+      ]
+    },
+    {
+      "id": "vpn-bgp-range",
+      "all": ["vpn|tunnel", "bgp"],
+      "replies": [
+        { "afterMs": 4000, "status": "In progress", "text": "Hi, I'm Ada from Global Support. I'm updating the VPN's internal range and security groups now." },
+        { "afterMs": 9000, "status": "Waiting for you", "text": "Done: the VPN now accepts your new range. Please send traffic from it and check that Production reaches your system.", "actions": ["reply"] }
+      ]
+    },
+    {
+      "id": "planned-upgrade",
+      "fields": { "type": "configure" },
+      "any": ["upgrade", "schedule"],
+      "replies": [
+        {
+          "afterMs": 4000,
+          "status": "Waiting for you",
+          "text": "Our upgrade team is fully booked that night. Could we do Sunday 13 December, 22:00 UTC instead?",
+          "proposedTime": { "date": "2026-12-13", "time": "22:00", "tz": "UTC", "label": "Sunday 13 December, 22:00 UTC" },
+          "actions": ["accept-time", "decline-time"]
+        }
+      ]
+    },
+    {
+      "id": "default",
+      "replies": [
+        { "afterMs": 4000, "status": "In progress", "text": "Hi, I'm Ada from Global Support. I have your case and I'm on it.", "actions": ["reply"] }
+      ]
+    }
+  ]
+}

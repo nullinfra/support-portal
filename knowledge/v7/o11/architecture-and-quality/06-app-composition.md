@@ -1,0 +1,16 @@
+---
+type: Reference
+sources: [{resource: "https://success.outsystems.com/documentation/11/app_architecture/designing_the_architecture_of_your_outsystems_applications/application_composition/"}]
+---
+
+# Application composition
+
+An OutSystems application is an assembly of Modules and Extensions defined in Service Studio. An application constitutes the minimum deployment unit among environments in [LifeTime](https://success.outsystems.com/Documentation/11/Managing_the_Applications_Lifecycle).
+
+Understanding the dependencies among applications is also key to design a correct architecture. Even if you have a correct module architecture, the wrong application composition can result in:
+
+* Applications not being able to evolve independently (different life cycles).
+
+* Applications that impact each other unnecessarily. Deploying one application may result in having to take all other applications with it to Production.
+
+Check the complete guide on how to design your application architecture in [Designing the architecture of your OutSystems applications](intro--product-design-architecture.md).

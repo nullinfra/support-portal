@@ -1,0 +1,103 @@
+---
+type: Navigation
+---
+
+# Adding UI Elements to a Screen
+- fx [Control image size](screens-blocks-and-events/control-image-size.md): Optimize image size
+- hw [Accelerators to compose a screen](screens-blocks-and-events/intro--product-accelerators.md): Use UI accelerator
+- hw [Area Chart](screens-blocks-and-events/chart-areachart-v2.md): Configure Area Chart
+- hw [Bar Chart](screens-blocks-and-events/chart-barchart-v2.md): Configure Bar Chart
+- hw [Choose One Value from a List](screens-blocks-and-events/dropdown-combo.md): Add combo box widget; Add dropdown widget
+- hw [Column Chart](screens-blocks-and-events/chart-columnchart-v2.md): Configure column chart
+- hw [Convert OutSystems 11 Traditional Web to Reactive](screens-blocks-and-events/traditional-to-reactive.md): Convert to Reactive; Fix mock elements; Validate security after conversion
+- hw [Create your first Mobile App](screens-blocks-and-events/create-mobile.md): Mobile CRUD screens
+- hw [Display an Image Stored in the Database](screens-blocks-and-events/display-image.md): Display binary image; Image widget reference
+- hw [Donut Chart](screens-blocks-and-events/chart-donutchart-v2.md): Configure chart data points; Set donut inner size
+- hw [Download a file through browser](screens-blocks-and-events/download-file-browser.md): Use Download widget
+- hw [Enable End Users to Upload Files](screens-blocks-and-events/upload.md): Use Upload widget
+- hw [Extend your Traditional Web App using JavaScript](screens-blocks-and-events/intro--product-web.md): Add external JS file O11; Define JS code blocks; Run JS code methods
+- hw [How do you prevent users from copying text or images?](screens-blocks-and-events/prevent-download.md): Prevent content copying
+- hw [How to Add Video to Your Applications](screens-blocks-and-events/faq--howtos-add-video-to-applications.md): Embed streaming video; Use Video pattern
+- hw [How to Call a Block Action in a Mobile Screen](screens-blocks-and-events/faq--howtos-call-block-action-mobile.md): Call block action
+- hw [How to create a search field with autocomplete in a Traditional Web App](screens-blocks-and-events/faq--howtos-create-search-autocomplete.md): Add autocomplete search
+- hw [How to hide the scroll bar of a List Box](screens-blocks-and-events/faq--howtos-hide-scrollbar-listbox.md): Hide List Box scrollbar
+- hw [How to implement a dropdown search with country dial-in codes and flags](../both/screens-blocks-and-events/dropdown-with-flags.md): Style dropdown icons; Use Dropdown Search
+- hw [How to improve list slowness on low-end devices](screens-blocks-and-events/faq--howtos-improve-list-slowness-low-end-devices.md): List scroll blanks
+- hw [How to include a jQuery plugin](screens-blocks-and-events/faq--howtos-include-jquery-plugin.md): Integrate jQuery plugin
+- hw [How to order and set the default value in a combo box](screens-blocks-and-events/faq--howtos-order-set-default-value-combo-box.md): Order combo box list; Set combo box default
+- hw [How to show records side by side in a List Record widget](screens-blocks-and-events/faq--howtos-show-records-side-by-side-list-record-widget.md): List Records layout
+- hw [How to use screen actions as callbacks on UI element events](screens-blocks-and-events/screenaction-as-callback.md): Screen action as callback
+- hw [How to use the Dropdown Search to filter an aggregate with a list](screens-blocks-and-events/dropdown-filter-list.md): Multi-select filter list
+- hw [How to use the Dropdown Search to filter an aggregate with a single attribute](screens-blocks-and-events/dropdown-filter-attribute.md): Use Dropdown Search
+- hw [How to validate file input on a File Upload Widget in a Web App](screens-blocks-and-events/faq--howtos-validate-file-upload.md): Validate Upload widget file
+- hw [Pass Data Between Blocks](screens-blocks-and-events/block-communicate.md): Ajax Refresh reference; Block events
+- hw [Pick Only One Option in a Group of Choices](screens-blocks-and-events/button-group.md): Add radio group widget; Use Button Group widget
+- hw [Popup](screens-blocks-and-events/servicestudio-plugin-nrwidgets-popup.md): Popup widget reference
+- hw [Responsive UI](screens-blocks-and-events/responsive.md): Adaptive UI patterns; Responsive device behavior; Use Columns pattern
+- hw [Switch or Toggle a Boolean Value](screens-blocks-and-events/switch-checkbox.md): Add check box widget; Add switch widget
+- hw [Use a Form to Group Input Widgets](screens-blocks-and-events/form-use.md): Group inputs with forms
+- hw [Use Ajax to Refresh Part of a Screen](screens-blocks-and-events/screen-partial-refresh.md): Ajax Refresh reference
+- hw [Use Events to Propagate Changes From a Block to the Parent](screens-blocks-and-events/propagate-changes-from-a-reusable-screen-element.md): Block events
+- hw [Use Icons](screens-blocks-and-events/use-icons.md): Add icon block; Add icon (O11)
+- hw [Use JavaScript Code from an External Library](screens-blocks-and-events/use-external-lib.md): Add external JS library; Script loading order
+- hw [Validate the fields of a form](screens-blocks-and-events/form-validate.md): Automatic form validation; Implement form validation; Invalid widget feedback
+- ab [Advanced Charts customization with JSON](screens-blocks-and-events/chart-json.md): Chart JSON customization
+- ab [Best practices for enhancing UI performance](screens-blocks-and-events/best-practices-user-interface.md): Avoid preparation data in screen actions; Cache screens and blocks; Use AJAX in moderation
+- ab [Block](screens-blocks-and-events/class-block.md): Explore the properties and functionalities of Blocks in OutSystems 11 (O11), including…
+- ab [Block Widget](screens-blocks-and-events/class-block-widget.md): Features the Block Widget, enabling customizable blocks with input parameters on screens.
+- ab [Button Group Item](screens-blocks-and-events/servicestudio-plugin-nrwidgets-buttongroupitem.md): Button Group Item reference
+- ab [Charts](screens-blocks-and-events/chart-intro-v2.md): Charts API v2 reference
+- ab [Charts API](screens-blocks-and-events/charts-api.final.md): Charts API reference
+- ab [Charts API v2](screens-blocks-and-events/chart-charts-v2.md): Charts API v2 reference
+- ab [Check Box Widget](screens-blocks-and-events/class-check-box-widget.md): Check Box widget reference
+- ab [Checkbox](screens-blocks-and-events/servicestudio-plugin-nrwidgets-checkbox.md): Check Box widget reference
+- ab [Choose the right app for your project](screens-blocks-and-events/right-app.md): Choose app type
+- ab [Combo Box Widget](screens-blocks-and-events/class-combo-box-widget.md): Combo Box widget reference
+- ab [Comment](screens-blocks-and-events/class-comment.md): Comment widget reference
+- ab [Comment Widget](screens-blocks-and-events/class-comment-widget.md): Comment widget reference
+- ab [Container Widget](screens-blocks-and-events/class-container-widget.md): Use container widget
+- ab [Conversion mapping in Convert to Reactive](screens-blocks-and-events/conversion-mapping.md): Conversion mapping
+- ab [Create Column and Bar Charts](screens-blocks-and-events/chart-task-columnbar.md): Configure Bar Chart; Configure chart data points; Configure column chart
+- ab [Create Line and Area Charts](screens-blocks-and-events/chart-task-linearea.md): Configure chart data points
+- ab [Create Pie and Donut Charts](screens-blocks-and-events/chart-task-piedonut.md): Chart JSON customization; Configure pie chart
+- ab [Don't abuse scope information](screens-blocks-and-events/scope-information.md): Avoid preparation data in screen actions
+- ab [Edit Record Widget](screens-blocks-and-events/class-edit-record-widget.md)
+- ab [Event](screens-blocks-and-events/class-event.md): Block event handler; O11 block events
+- ab [Expression](screens-blocks-and-events/servicestudio-plugin-nrwidgets-expression.md): Expression widget reference; Use Expression widget
+- ab [Expression Widget](screens-blocks-and-events/class-expression-widget.md): Expression widget reference
+- ab [Form](screens-blocks-and-events/servicestudio-plugin-nrwidgets-form.md): Form widget reference
+- ab [Form Widget](screens-blocks-and-events/servicestudio-plugin-widgets-form.md): Form widget reference
+- ab [Forms](screens-blocks-and-events/intro--product-forms.md): Use form widget
+- ab [HTML Element](screens-blocks-and-events/servicestudio-plugin-nrwidgets-advancedhtml.md): HTML element widget
+- ab [If Widget](screens-blocks-and-events/class-if-widget.md): If Widget reference
+- ab [Image Widget](screens-blocks-and-events/class-image-widget.md): Image widget reference
+- ab [Images](screens-blocks-and-events/intro--product-image.md): Images overview for displaying visual content in screens and blocks.
+- ab [IncludeJavascript API](screens-blocks-and-events/includejavascript-api.final.md): Configure web screen script exclusions; Manage web screen scripts
+- ab [Input](screens-blocks-and-events/servicestudio-plugin-nrwidgets-input.md): Input Widget reference
+- ab [Input Password Widget](screens-blocks-and-events/class-input-password-widget.md): Input Password widget reference
+- ab [Input Widget](screens-blocks-and-events/class-input-widget.md): Input Widget reference
+- ab [Inputs](screens-blocks-and-events/intro--product-inputs.md): Use input widgets
+- ab [Label Widget](screens-blocks-and-events/servicestudio-plugin-widgets-label.md): Label widget reference
+- ab [Line Chart](screens-blocks-and-events/chart-linechart-v2.md): Configure Line Chart
+- ab [List Action](screens-blocks-and-events/servicestudio-plugin-nrwidgets-listitemaction.md): List Action reference
+- ab [List Box Widget](screens-blocks-and-events/class-list-box-widget.md): Keep list box selection; List Box widget reference; Read list box selection
+- ab [List Item](screens-blocks-and-events/servicestudio-plugin-nrwidgets-listitem.md): List item reference
+- ab [List Records Widget](screens-blocks-and-events/class-list-records-widget.md): Set up List Records
+- ab [Localized Image](screens-blocks-and-events/class-localized-image.md): Localized image reference
+- ab [Pie Chart](screens-blocks-and-events/chart-piechart-v2.md): Configure chart data points; Configure pie chart
+- ab [Placeholder Widget](screens-blocks-and-events/class-placeholder-widget.md): Placeholder widget reference
+- ab [Radar Chart](screens-blocks-and-events/chart-radarchart-v2.md): Configure radar chart
+- ab [Radio button](screens-blocks-and-events/servicestudio-plugin-nrwidgets-radiobutton.md): Radio Button widget ref
+- ab [Radio Button Widget](screens-blocks-and-events/class-radio-button-widget.md): Radio Button widget reference
+- ab [Radio group](screens-blocks-and-events/servicestudio-plugin-nrwidgets-radiogroup.md): Radio Group widget ref
+- ab [Resource](screens-blocks-and-events/class-resource.md): Resource reference
+- ab [Script](screens-blocks-and-events/class-script.md): Script element reference
+- ab [Show Record Widget](screens-blocks-and-events/class-show-record-widget.md)
+- ab [Text area](screens-blocks-and-events/servicestudio-plugin-nrwidgets-textarea.md): Text area reference
+- ab [Text Widget](screens-blocks-and-events/class-text-widget.md): Text widget reference
+- ab [Trigger Event](screens-blocks-and-events/class-trigger-event.md): Trigger block event
+- ab [Upload](screens-blocks-and-events/servicestudio-plugin-nrwidgets-upload.md): Upload widget reference
+- ab [Upload Widget](screens-blocks-and-events/class-upload-widget.md): Use Upload widget
+- ab [Web Block](screens-blocks-and-events/class-web-block.md): Web block exposure rules; Web block reference
+- ab [Web Block Widget](screens-blocks-and-events/class-web-block-widget.md): Block widget reference
+- ab [Web Screen](screens-blocks-and-events/class-web-screen.md): Explore the comprehensive properties of web screens in OutSystems 11 (O11), detailing…
