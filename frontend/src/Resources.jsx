@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Icon } from './primitives.jsx'
 
 function kindOf(r) {
-  const platform = Array.isArray(r.platform) && r.platform.length ? r.platform.join('/').toUpperCase() : null
+  const platform = Array.isArray(r.platforms) && r.platforms.length ? r.platforms.join('/').toUpperCase() : null
   return [r.type ?? 'Documentation', platform].filter(Boolean).join(' · ')
 }
 
