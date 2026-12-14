@@ -55,7 +55,7 @@ function fixture(t, sequence, platform = null) {
       : { content: typeof next === "string" ? next : JSON.stringify(next) };
     return new Response(
       "data: " +
-        JSON.stringify({ choices: [{ delta }] }) +
+        JSON.stringify({ id: "fixture", choices: [{ delta }] }) +
         "\n\ndata: [DONE]\n\n",
     );
   });
@@ -163,6 +163,40 @@ test("BUG-003 repeated unread step references remain blocked", async (t) => {
   const { run, requests } = fixture(t, [read, bad, bad]);
   await assert.rejects(run, ResponseValidationError);
   assert.equal(requests.length, 3);
+});
+
+test("saved evidence keeps cited reads first, then the newest reads that fit 24,000 characters", async (t) => {
+  const { createGetContent } = await import("../backend/react/tools.js");
+  const cited = "/o11/architecture-and-quality/05-integration-patterns.md";
+  const small = "/keys/os-abrs-conn-50000.md";
+  const large = "/o11/ai-and-mentor/text-analysis.md";
+  const size = (path) =>
+    createGetContent("knowledge/v7").run({ path }).output.length;
+  // Newest first, large is tried before small and no longer fits beside the cited page.
+  assert.ok(size(cited) + size(large) > 24000);
+  assert.ok(size(cited) + size(small) <= 24000);
+  const { run } = fixture(t, [
+    {
+      tool_calls: [cited, small, large].map((path, index) => ({
+        index,
+        id: "read" + index,
+        type: "function",
+        function: { name: "get_content", arguments: JSON.stringify({ path }) },
+      })),
+    },
+    {
+      ...guidance,
+      page: {
+        ...guidance.page,
+        steps: [{ text: "Review the pattern.", cite: cited }],
+      },
+    },
+  ]);
+  const result = await run();
+  assert.deepEqual(
+    result.checkpoint.evidence.map((e) => e.path),
+    [cited, small],
+  );
 });
 
 test("a technical report reaches the single-tool agent without a role or picker records", async (t) => {
