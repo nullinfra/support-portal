@@ -10,6 +10,12 @@
 | 3 Refactoring | B04 authorized individually, remaining work pending | Per-change before/after, tests, screenshots and rollback |
 | Production | Outside current scope | Explicit release criteria, operator and customer controls |
 
+## 14 December 2026 · Unused frontend props and state
+
+Completed UX-SAFE item 11 at the user's request. [main.jsx](../../frontend/src/main.jsx) still keys [Shell](../../frontend/src/Portal.jsx) by conversation. Removed the unused `sessionId` prop and the unread copy of `intro` in the layout store. Shell still controls the intro animation. [Chat.jsx](../../frontend/src/Chat.jsx) now passes the selected assessment tab directly. The portal never opens it with boolean `true`. Commit `10d2ea7` had already removed `IntroOffer.sent`.
+
+`npm run build` and all 42 tests in `npm test` passed. The [browser smoke test](../../tests/browser.mjs) passed on desktop and mobile against an isolated mock server, covering intro dismissal, assessment tabs, reload and reset. No UX changes were observed.
+
 ## Decisions to record
 
 1. Should an existing confirmed description remain verbatim until the customer explicitly corrects it, with paraphrases confined to summary?

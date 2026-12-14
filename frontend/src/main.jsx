@@ -164,7 +164,7 @@ function App() {
         : await request("view?persona=" + p);
       const data = await res.json();
 
-      layout.set({ view: "solve", intro: data.started ? null : "open" });
+      layout.set({ view: "solve" });
       setState(data);
     } catch (e) {
       setFailure(e.message);
@@ -289,7 +289,6 @@ function App() {
           ui={ui}
           layout={layout}
           send={send}
-          sessionId={view.conversation}
           startOver={startOver}
         >
           <Conversation

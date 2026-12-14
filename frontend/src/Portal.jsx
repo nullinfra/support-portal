@@ -88,7 +88,6 @@ export function createLayoutStore() {
     resourcesHidden: window.innerWidth > 900 && window.innerWidth <= 1200,
     view: 'solve',
     mobile: window.innerWidth <= 900,
-    intro: null,
   }
   const listeners = new Set()
   return {
@@ -135,7 +134,7 @@ export function PortalPanel({portal,ui,layout,choosePersona,startOver,resetDemo,
 
 
 /** The three panes, inside the current support Session. */
-export function Shell({view, running, ui, layout, send, sessionId, startOver, children}) {
+export function Shell({view, running, ui, layout, send, startOver, children}) {
  const [chatWidth, setChatWidth] = useState(360)
   const [chatMinimized, setChatMinimized] = useState(false)
   const fresh = !view || !view.started
@@ -158,7 +157,6 @@ export function Shell({view, running, ui, layout, send, sessionId, startOver, ch
   useEffect(() => {
     const frame = document.querySelector('.sp-ui .sp-frame')
     frame?.classList.toggle('intro-mode', !!intro)
-    layout.set({ intro })
     return () => frame?.classList.remove('intro-mode')
   }, [intro])
   if (!view) return null

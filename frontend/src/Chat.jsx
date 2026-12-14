@@ -111,7 +111,7 @@ export function Chat({ view, send, running, conversation, guidance, width, onRes
   const status = running ? 'Working…' : view.caseDraft.state === 'sent' ? `Case ${view.caseDraft.caseId} sent` : 'Ready'
   return (
     <aside ref={aside} className={`pane chat${intro ? ' chat-intro' : ''}`} aria-label="Support agent">
-      {assessmentOpen && <AgentAssessment view={view} guidance={guidance} initialTab={assessmentOpen === true ? 'ticket' : assessmentOpen} onClose={() => setAssessmentOpen(false)} />}
+      {assessmentOpen && <AgentAssessment view={view} guidance={guidance} initialTab={assessmentOpen} onClose={() => setAssessmentOpen(false)} />}
       {minimized
         ? (
             <button type="button" className="chat-restore" onClick={onRestore} aria-label="Restore agent chat" title="Restore agent chat">
