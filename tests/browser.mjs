@@ -103,8 +103,19 @@ try {
   await page.locator(".steps").first().waitFor();
   await page.waitForTimeout(1100);
   await page.screenshot({ animations: "disabled", path: "guide.png" });
+  // A rejected reply must leave the guide in place and retry the same selection.
+  await page.route("**/api/turn", (route) => route.fulfill({
+    contentType: "application/x-ndjson",
+    body: JSON.stringify({ error: "Could not validate reply. Reference deadbeef." }) + "\n",
+  }), { times: 1 });
   await page.locator(".opt").filter({ hasText: "Still broken" }).click();
+  await page.getByRole("alert").filter({ hasText: "Reference deadbeef" }).waitFor();
+  assert.ok(await page.locator(".steps").first().isVisible());
+  const retry = page.waitForRequest("**/api/turn");
+  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  assert.equal((await retry).postDataJSON().text, "Still broken");
   await page.locator(".send-cta button").waitFor();
+  assert.equal(await page.locator(".chat-error").count(), 0);
   await page.locator(".coach-draft button").click();
   await page
     .locator(".case-evidence ol")

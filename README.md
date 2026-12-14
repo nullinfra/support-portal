@@ -30,6 +30,8 @@ Set a new POSTGRES_PASSWORD in .env. Run `docker compose up --build` and open th
 
 ## Verification
 
+For the O11 analytics investigation, see [analytics regression tests](docs/bugs/BUG-004-analytics.md). The optional live tests send synthetic messages and bundled documentation to the configured provider and can incur charges.
+
 Run `npm test` for the isolated model, validation, database and conversation tests. The concurrency tests default to in-memory PGlite. For PostgreSQL, set `PORTAL_TEST_POSTGRES` to a disposable database URL and run `node --test tests/concurrency.test.mjs`. The test creates and removes a unique schema. Leave this variable unset for normal runs. For the browser test, start a mock server, run `npx playwright install chromium` once and then `npm run smoke`. Set CHROMIUM_PATH to use an existing browser. PORTAL_URL overrides the test URL. Export DEV_TOKEN to exercise the authorized dashboard. Browser tests save local PNG captures.
 
 ## Current pilot limits

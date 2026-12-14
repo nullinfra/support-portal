@@ -5,7 +5,7 @@ sources: [{resource: "https://success.outsystems.com/documentation/11/monitoring
 
 # Using performance analytics in Code Quality
 
-**Beta feature.** Behavior and UI may change before general availability. For more information, refer to [Technical Preview Features](https://success.outsystems.com/support/release_notes/technical_preview_features/).
+For current monitoring requirements, see [environment analytics](../runtime-and-performance/enable-analytics-for-an-environment.md).
 
 Once you enable performance analytics for Reactive and Mobile apps in Lifetime, Code Quality uses this data to enhance your findings report and help you prioritize findings that affect performance. Average runtime durations appear in findings and are linked to Lifetime analytics for detailed analysis. High values are highlighted in red, and affected apps, modules, and patterns display an icon for easy identification.
 
@@ -17,7 +17,7 @@ Before you begin, verify the following requirements:
 
 * Platform Server version 11.43.0 or higher on the environment where the apps you want to monitor are running
 
-* LifeTime version 11.31.0 or higher
+* LifeTime 11.35.0 or higher. Existing Technical Preview connections from LifeTime 11.31.0 continue to work.
 
 * Monitoring enabled for the target environment in Analytics Configuration
 
@@ -83,9 +83,7 @@ If data isn't appearing, follow these troubleshooting steps to identify and reso
 
 1. **No data on LifeTime Analytics:** Check if LifeTime Analytics is enabled for the environment. If not, enable it.
 
-1. **LifeTime Analytics is enabled but technical preview is not enabled:** Enable the technical preview and resume monitoring on the apps you want to monitor.
-
-1. **Technical preview is enabled but monitoring has not been resumed:** Resume monitoring on the apps you want to monitor.
+1. **Check app monitoring.** Verify the [setup for your release](../runtime-and-performance/enable-analytics-for-an-environment.md). Resume monitoring only for disabled apps that you want to track.
 
 1. **Monitoring is resumed but the app has not been republished:** Deploy or republish the app in the environment to activate monitoring.
 

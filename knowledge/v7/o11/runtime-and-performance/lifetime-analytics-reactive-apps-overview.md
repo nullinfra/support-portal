@@ -5,7 +5,7 @@ sources: [{resource: "https://success.outsystems.com/documentation/11/monitoring
 
 # Performance Analytics for Reactive and Mobile apps
 
-**Beta feature.** Behavior and UI may change before general availability. For more information, refer to [Technical Preview Features](https://success.outsystems.com/support/release_notes/technical_preview_features/).
+The standard feature requires LifeTime 11.35.0 or later and Platform Server 11.43.0 or later. For default monitoring, upgrades and earlier Technical Preview installations, check [environment analytics](enable-analytics-for-an-environment.md).
 
 You can monitor your Reactive and Mobile apps using performance analytics in LifeTime to understand server-side bottlenecks, client-side performance, and infrastructure impact. This allows you to compare metrics across all your app types in a single interface to identify patterns.
 

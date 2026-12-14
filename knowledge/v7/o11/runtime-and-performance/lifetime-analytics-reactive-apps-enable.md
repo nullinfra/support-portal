@@ -5,72 +5,19 @@ sources: [{resource: "https://success.outsystems.com/documentation/11/monitoring
 
 # How to enable performance analytics for Reactive and Mobile apps
 
-**Beta feature.** Behavior and UI may change before general availability. For more information, refer to [Technical Preview Features](https://success.outsystems.com/support/release_notes/technical_preview_features/).
+## Current setup
 
-You can enable performance analytics for your Reactive and Mobile apps in LifeTime. This guide covers the prerequisites, enablement steps, configuration, and troubleshooting.
+From LifeTime 11.35.0 with Platform Server 11.43.0 or later, use [environment analytics](enable-analytics-for-an-environment.md). An infrastructure administrator enables analytics for the environment. Monitoring includes Reactive Web and Mobile apps by default, except for paused apps or settings preserved from the preview.
 
-## Prerequisites
+Check the app under LifeTime > Analytics > Configuration. Select Resume Monitoring only for a disabled app that you want to monitor. In the target Service Center, open Administration > Environment Configuration and select Save and Apply Settings to the Factory. Deploy or republish each monitored Reactive Web or Mobile app after applying settings, including after an upgrade from the preview.
 
-Before you enable performance analytics for Reactive and Mobile apps, verify your environment meets all the following requirements:
+## Existing Technical Preview installations
 
-* You must have the Administrator role in your infrastructure.
+The earlier preview was available in LifeTime 11.31.0 through 11.34.x with Platform Server 11.43.0 or higher. Check versions and preview status before using this procedure. In the preview, the infrastructure administrator can check the Analytics for Reactive Web applications switch under Environments > target environment > Options > Technical Preview > Analytics Features. Environment analytics must also be enabled. Preview apps initially have monitoring disabled. Use Resume Monitoring for the desired apps in LifeTime > Analytics > Configuration and deploy or republish them.
 
-* LifeTime version is 11.31.0 or higher.
+## Check for data
 
-* Platform Server version is 11.43.0 or higher.
-
-* LifeTime Analytics is enabled in the target environment.
-
-## How to enable performance analytics
-
-To enable performance analytics for Reactive and Mobile apps, follow these steps:
-
-### Step 1: Activate performance analytics
-
-1. In LifeTime, go to **Environments**, select the environment where you want to enable monitoring, and from the **Options** dropdown, select
-   **Technical Preview**.
-
-1. On the **Technical Preview** page, go to the **Analytics Features** > **Analytics for Reactive Web applications** section, and toggle the switch to **On**.
-
-After enabling, your Reactive and Mobile apps appear, but monitoring is disabled by default. You must explicitly enable each app.
-
-### Step 2: Resume monitoring for your apps
-
-To enable monitoring for each app you want to track:
-
-1. Go to **LifeTime** > **Analytics > Configuration**.
-
-1. In the **Apps with Monitoring Disabled** list, find the Reactive or Mobile app you want to monitor and click **Resume Monitoring**.
-
-### Step 3: Republish the app
-
-To activate monitoring by republishing:
-
-1. Deploy or republish the app in the environment.
-
-    LifeTime Analytics immediately begins collecting your app's performance data.
-
-### Step 4: Wait for data synchronization
-
-After you republish, LifeTime Analytics synchronizes with your app's performance data. By default, this synchronization occurs every 15 minutes. Your first metrics typically appear within 15 minutes of the republish.
-
-### Step 5: Verify monitoring is active
-
-After enabling and republishing, confirm that monitoring is working:
-
-1. Go to **LifeTime** > **Analytics**.
-
-1. Locate your Reactive or Mobile app in the **Applications** list and look for recent data points: latency and error rates from the last 15 minutes.
-
-    * If data appears, monitoring is active
-
-    * If data doesn't appear after 30 minutes:
-
-        * Confirm the app is deployed and receiving user traffic (or generate traffic manually).
-
-        * Verify your environment meets the version prerequisites (LifeTime 11.31.0+, Platform Server 11.43.0+).
-
-        * Confirm you completed Steps 3 and 4: resumed monitoring in Analytics Configuration and republished the app.
+In LifeTime > Analytics select the environment and look for recent app latency or error rates. Allow about 15 minutes for synchronization. After 30 minutes without data, check deployment, traffic, versions, monitoring status, settings and whether the app was republished.
 
 ## Request sampling
 

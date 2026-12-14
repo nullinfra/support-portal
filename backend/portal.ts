@@ -10,6 +10,16 @@ type Rule = {
   fields?: Record<string, string>;
   replies: { text: string; afterMs: number; status: string }[];
 };
+const platformChoices = new Map([
+  ["o11", "o11"],
+  ["outsystems 11", "o11"],
+  ["o11 (outsystems 11)", "o11"],
+  ["outsystems 11 (o11)", "o11"],
+  ["odc", "odc"],
+  ["outsystems developer cloud", "odc"],
+  ["odc (outsystems developer cloud)", "odc"],
+  ["outsystems developer cloud (odc)", "odc"],
+]);
 const script = JSON.parse(
   readFileSync("backend/engineer-script.json", "utf8"),
 ) as { rules: Rule[]; engineer: string };
@@ -96,6 +106,7 @@ export async function turn(
   );
   const historyInfrastructure = draft.fields.infrastructure?.value;
   const priorPlatform = state.platform;
+  const platform = platformChoices.get(text.toLowerCase());
   if (selected) {
     draft.fields.infrastructure = {
       value: selected.code,
@@ -104,7 +115,7 @@ export async function turn(
       source: "person",
     };
     state.platform = selected.platform.toLowerCase();
-  } else if (/^(O11|ODC)$/i.test(text)) state.platform = text.toLowerCase();
+  } else if (platform) state.platform = platform;
   if (
     (selected && selected.code !== historyInfrastructure) ||
     (state.platform && priorPlatform !== state.platform)
@@ -143,7 +154,7 @@ export async function turn(
     state,
     text,
     result.reply,
-    Boolean(selected) || /^(O11|ODC)$/i.test(text),
+    Boolean(selected || platform),
   );
   const page = draft.state === "resolved" ? null : result.reply.page;
   state.page = page

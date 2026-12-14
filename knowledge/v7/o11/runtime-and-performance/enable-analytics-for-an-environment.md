@@ -5,25 +5,21 @@ sources: [{resource: "https://success.outsystems.com/documentation/11/monitoring
 
 # Enable analytics for an environment
 
-Applies only to Traditional Web Apps.
+LifeTime Analytics collects end-user performance metrics in Production by default. Administrators can enable collection in other environments. Check the target environment and app type before choosing a procedure. LifeTime Analytics and Service Center daily activity reports show different metrics.
 
-OutSystems collects analytics about the end-user experience of all applications running in the Production environment. However, you can turn on monitoring in other environments too. This article describes how.
+## Choose the applicable release
 
-For Mobile and Reactive apps, OutSystems enables you to integrate with industry-leading monitoring platforms. Check some of the components available in [OutSystems Forge](https://www.outsystems.com/forge/), such as [New Relic RUM](https://www.outsystems.com/forge/component-overview/6848/new-relic-rum) or [Elastic RUM](https://www.outsystems.com/forge/component-overview/7341/elastic-rum).
+* Traditional Web uses environment analytics. The Reactive Web and Mobile version requirements and republish step do not apply.
+* For Reactive Web and Mobile, check both LifeTime and the target environment's Platform Server version. The standard feature requires LifeTime 11.35.0 or later and Platform Server 11.43.0 or later. These apps are monitored by default in enabled environments unless paused or a previous preview configuration was retained.
+* The earlier [Technical Preview](lifetime-analytics-reactive-apps-enable.md) was available from LifeTime 11.31.0 with Platform Server 11.43.0 or later. Existing preview installations can continue using it. Upgrading preserves monitoring choices. Apply settings and republish monitored Reactive Web and Mobile apps after the upgrade.
 
-## Example
+## Enable and verify analytics
 
-You want to detect performance issues of the FieldServices application before deploying it to Production. For this, you want the key users of the application to test it in the Quality Assurance environment. To monitor the end-user experience, you want to enable analytics in QA.
-
-To do so, follow these steps:
-
-1. In your LifeTime console (`https://<lifetime_env>/lifetime`), navigate to the **ANALYTICS** area.
-1. Click the **Configuration** link below the name of the current environment.
-1. On the **Analytics Configuration** page, use the toggle to enable analytics for the Quality Assurance environment.
-
-After these steps, the platform starts collecting analytics about all applications in the Quality Assurance environment.
-
-You can view the collected data in the **ANALYTICS** area.
+1. As an infrastructure administrator, open LifeTime > Analytics > Configuration and enable the target environment if necessary.
+2. Check the app's monitoring status there. Use Resume Monitoring only if the desired app appears under Apps with Monitoring Disabled.
+3. Open the environment from LifeTime > Environments. In Service Center go to Administration > Environment Configuration and choose Save and Apply Settings to the Factory.
+4. For Reactive Web and Mobile, deploy or republish each monitored app in that environment after applying the settings.
+5. In LifeTime > Analytics select the environment and look for the app's latency and error rates. Synchronization normally runs every 15 minutes. If metrics are still missing after 30 minutes, check deployment and user traffic, version requirements, applied settings and any required republish.
 
 ## Retention policy
 

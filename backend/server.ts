@@ -161,7 +161,7 @@ createServer((req, res) => {
         JSON.stringify({
           error:
             error instanceof ResponseValidationError
-              ? "I couldn’t verify the response. Your previous step is unchanged. Please retry."
+              ? `I couldn’t validate my next reply. Your last message wasn’t saved. Retry to send it again. Reference ${error.reference}.`
               : "The turn could not finish. Check your connection or model settings and retry.",
         }) + "\n",
       );

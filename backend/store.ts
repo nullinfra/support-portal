@@ -96,6 +96,7 @@ type Field = {
   source: string;
 };
 export type Checkpoint = {
+  bundleRevision?: string;
   responseId: string;
   model: string;
   platform: string | null;

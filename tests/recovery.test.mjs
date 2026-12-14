@@ -100,6 +100,90 @@ test("rejects repeated invalid answers after one correction", async (t) => {
   await assert.rejects(run, ResponseValidationError);
   assert.equal(requests.length, 2);
 });
+test("draft repair specifies the invalid field and the actual patch schema", async (t) => {
+  const bad = { ...guidance, draft: { description: { value: "private report" } } };
+  const corrected = { ...guidance, draft: { description: question } };
+  const { run, requests } = fixture(t, [read, bad, corrected]);
+  const result = await run();
+  assert.deepEqual(result.reply.draft, corrected.draft);
+  assert.deepEqual(result.reply.page, guidance.page);
+  assert.equal(requests.length, 3);
+  const repair = requests.at(-1).messages.at(-1).content;
+  assert.match(repair, /schema:draft.description, expected string, received object/);
+  const schema = JSON.parse(repair.split("\n").at(-1));
+  assert.equal(schema.properties.description.type, "string");
+  assert.equal(schema.additionalProperties, false);
+  assert.equal(schema.properties.fields, undefined);
+  assert.doesNotMatch(JSON.stringify(result.metrics), /private report/);
+});
+
+test("a findings array gets an object repair without weakening customer quote checks", async (t) => {
+  const cause = {
+    title: "Context limit", stance: "possible", cite: key,
+    reasons: [{ text: "never reported" }],
+  };
+  const { run, requests } = fixture(t, [
+    read,
+    { ...guidance, findings: [cause] },
+    { ...guidance, findings: { summary: "Limit", unknowns: [], causes: [cause] } },
+  ]);
+  await assert.rejects(run, ResponseValidationError);
+  const repair = requests.at(-1).messages.at(-1).content;
+  assert.match(repair, /schema:findings, expected object, received array/);
+  assert.equal(JSON.parse(repair.split("\n").at(-1)).properties.causes.type, "array");
+});
+
+test("repeated invalid draft keys fail with a traceable reference and no report text", async (t) => {
+  const bad = { ...guidance, draft: { fields: { description: "private report" } } };
+  const { run, requests } = fixture(t, [read, bad, bad]);
+  const log = t.mock.method(console, "warn", () => {});
+  await assert.rejects(run, (error) => {
+    assert.ok(error instanceof ResponseValidationError);
+    assert.match(error.reference, /^[0-9a-f]{8}$/);
+    const [, reference, checks] = log.mock.calls.at(-1).arguments;
+    assert.equal(reference, error.reference);
+    assert.equal(checks.length, 2);
+    for (const check of checks) {
+      assert.equal(check.issue, "schema:draft");
+      assert.equal(check.reason, "unrecognized_keys");
+    }
+    assert.doesNotMatch(JSON.stringify(checks), /private report/);
+    return true;
+  });
+  assert.equal(requests.length, 3);
+});
+
+test("a draft repair cannot sneak an unread source into a valid guide", async (t) => {
+  const { run } = fixture(t, [
+    read,
+    { ...guidance, draft: { state: "sent" } },
+    { ...guidance, sources: ["/unread.md"] },
+  ]);
+  await assert.rejects(run, ResponseValidationError);
+});
+
+test("O11 analytics reads distinguish standard monitoring from preview defaults", async () => {
+  const { createGetContent } = await import("../backend/react/tools.js");
+  const reader = createGetContent("knowledge/v7");
+  for (const name of [
+    "enable-analytics-for-an-environment",
+    "lifetime-analytics-reactive-apps-enable",
+    "lifetime-analytics-reactive-apps-overview",
+  ]) {
+    const path = "/o11/runtime-and-performance/" + name + ".md";
+    const { output, meta } = reader.run({ path }, { platform: "o11" });
+    assert.equal(meta.resolvedPath, path);
+    assert.equal(meta.missingLinks, 0);
+    assert.match(output, /LifeTime 11\.35\.0/);
+    assert.match(output, /Platform Server 11\.43\.0/);
+    assert.doesNotMatch(output, /Applies only to Traditional Web|\*\*Beta feature/);
+    if (name.endsWith("overview")) continue;
+    assert.match(output, /by default/);
+    assert.match(output, /11\.31\.0/);
+    assert.match(output, /Apply Settings to the Factory/);
+    assert.match(output, /republish/);
+  }
+});
 test("wrong-platform key cannot support guidance", async (t) => {
   const { run } = fixture(t, [read, guidance, guidance], "o11");
   await assert.rejects(run, ResponseValidationError);

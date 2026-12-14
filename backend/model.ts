@@ -192,6 +192,8 @@ export type Event = {
 };
 const read = (file: string) => readFileSync("prompts/" + file + ".md", "utf8");
 const tool = createGetContent("knowledge/v7", { preloaded: ["/index.md"] });
+// Bump when replacing bundled content so earlier conversations reopen their sources.
+export const bundleRevision = "v7-2026-12-14";
 export const simulated =
   z.enum(["mock", "live"]).parse(process.env.MODEL_MODE || "mock") === "mock";
 if (!simulated && !process.env.DEEPSEEK_API_KEY)
@@ -239,6 +241,7 @@ export async function converse(
   const last = history.at(-1);
   const resume =
     checkpoint &&
+    checkpoint.bundleRevision === bundleRevision &&
     last?.role === "assistant" &&
     last.responseId === checkpoint.responseId &&
     checkpoint.model === model &&
@@ -380,6 +383,22 @@ export async function converse(
         check.issue = "check_applicability";
       else return value;
     } catch (error) {
+      if (error instanceof z.ZodError) {
+        const issue = error.issues[0];
+        const field = issue.path.reduce<unknown>(
+          (v, k) =>
+            v && typeof v === "object" && Object.hasOwn(v, k)
+              ? Reflect.get(v, k)
+              : undefined,
+          raw,
+        );
+        const actual =
+          field === null ? "null" : Array.isArray(field) ? "array" : typeof field;
+        check.reason =
+          issue.code === "invalid_type"
+            ? `expected ${issue.expected}, received ${actual}`
+            : issue.code;
+      }
       if (error instanceof SourceError) {
         check.location = error.location;
         check.reason = opened.has(error.path)
@@ -419,9 +438,23 @@ export async function converse(
       reply = inspect(text, true);
       if (reply) return null;
       progress("Checking the next step…");
+      const { issue, reason } = checks[0];
+      const field = issue?.match(/^schema:(draft|findings)\b/)?.[1];
+      if (field) {
+        const schema = field === "draft" ? response.shape.draft.unwrap() : findings;
+        return [
+          `Portal response review (${issue}, ${reason}).`,
+          "Return the entire corrected JSON response. Preserve the supported answer, page and citations.",
+          field === "draft"
+            ? "Only send changed facts in draft. Omit draft if nothing changed. Never copy the saved draft, fields, status or value wrappers."
+            : "Use one findings object with verbatim customer quotes and verified sources. Omit unchanged findings or use null to clear obsolete findings.",
+          `Follow this JSON Schema for the ${field} property when providing an object:`,
+          JSON.stringify(z.toJSONSchema(schema)),
+        ].join("\n");
+      }
       return (
         "Portal response review (" +
-        checks[0].issue +
+        [issue, reason].filter(Boolean).join(", ") +
         "). Reconsider the original customer request against the documents already read. For a reported problem with an applicable remedy, return a guidance page even for one step. Include warning, cited steps and verify. For a dependent check, ask one diagnostic question. For genuinely non-actionable replies only, use page:null and noAction. Respect direct case requests. Return corrected JSON only. Keep answer under 320 characters. Use only opened, compatible paths. For every cite and sources entry copy an exact compatible path from this list or obtain new evidence with get_content. Never substitute a public URL, heading, or guessed path. If prerequisites are missing ask a question without a remedy. Eligible paths: " +
         JSON.stringify([...eligible])
       );
@@ -431,8 +464,9 @@ export async function converse(
     throw Error("Agent stopped: " + result.stopReason);
   reply ??= inspect(result.finalAnswer ?? "", false);
   if (!reply) {
-    console.warn("Portal validation failed", checks);
-    throw new ResponseValidationError();
+    const error = new ResponseValidationError();
+    console.warn("Portal validation failed", error.reference, checks);
+    throw error;
   }
   for (const ref of reply.sources)
     opened.get(ref)!.reason = reply.page?.title || "Referenced in the answer";
@@ -450,7 +484,7 @@ export async function converse(
   }
   return {
     checkpoint: responseId
-      ? { responseId, model, platform, evidence: retained }
+      ? { responseId, model, platform, bundleRevision, evidence: retained }
       : undefined,
     reply,
     resources: [...opened.values()],
@@ -466,4 +500,6 @@ export async function converse(
   };
 }
 
-export class ResponseValidationError extends Error {}
+export class ResponseValidationError extends Error {
+  readonly reference = crypto.randomUUID().slice(0, 8);
+}

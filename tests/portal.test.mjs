@@ -10,6 +10,36 @@ const { turn, visible } = await import("../backend/portal.ts");
 const create = () => fresh("tomas", crypto.randomUUID());
 const send = (s, t, submit = false) =>
   turn(s, t, submit, new AbortController().signal, () => {});
+test("expanded platform choices confirm the platform and filter resumed evidence", async () => {
+  for (const [label, expected] of [
+    ["O11 (OutSystems 11)", "o11"],
+    ["OutSystems 11 (O11)", "o11"],
+    ["ODC (OutSystems Developer Cloud)", "odc"],
+    ["OutSystems Developer Cloud (ODC)", "odc"],
+    ["O11 or ODC", undefined],
+    ["O11 (not sure)", undefined],
+  ]) {
+    const state = create();
+    await send(state, "VPN drops every hour");
+    const metrics = await send(state, label);
+    assert.equal(state.platform, expected);
+    assert.equal(state.checkpoint.platform, expected ?? null);
+    assert.equal(metrics.resumedReads, expected === "odc" ? 0 : 1);
+    assert.equal(state.messages.at(-2).text, label);
+    assert.equal(state.caseDraft.fields.description.value, "VPN drops every hour");
+  }
+});
+
+test("saved evidence from a previous bundle revision cannot override updated instructions", async () => {
+  const state = create();
+  await send(state, "VPN drops every hour");
+  delete state.checkpoint.bundleRevision;
+  state.checkpoint.evidence[0].text = "Obsolete procedure";
+  const metrics = await send(state, "O11");
+  assert.equal(metrics.resumedReads, 0);
+  assert.ok(state.checkpoint.evidence[0].text.includes("VPN"));
+});
+
 test("reject invalid or unauthorized model actions", () => {
   const response = { answer: "Check this", page: null, sources: [] };
   for (const extra of [
