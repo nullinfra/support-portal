@@ -149,15 +149,12 @@ export function createGetContent(bundleRoot, options = {}) {
   const reader = createOkfReader(bundleRoot, { maxBodyChars: options.maxBodyChars ?? 130_000 })
   const preloaded = new Set(options.preloaded ?? [])
 
-  /**
-   * What the model gets: the page, unless it is already open in the prompt. `opts.preloaded`: more
-   * paths open in this run's prompt only (a platform's pages).
-   */
+  /** What the model gets: the page, unless it is already open in the prompt. */
   function run(args, opts = {}) {
     const result = read(args, opts)
     const m = result.meta
     const whole = m.section === null && !String(m.requestedPath ?? '').includes('#')
-    if (m.error || !whole || !(preloaded.has(m.resolvedPath) || opts.preloaded?.has(m.resolvedPath))) return result
+    if (m.error || !whole || !preloaded.has(m.resolvedPath)) return result
     const output = `${m.resolvedPath} is already open in your context, under "Pages already open" in the system prompt. Read it there; do not open it again.`
     return { output, meta: { ...m, alreadyInContext: true, pageChars: m.chars, chars: output.length } }
   }

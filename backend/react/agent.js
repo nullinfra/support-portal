@@ -10,8 +10,6 @@
  * @param {string} o.question
  * @param {{role:string,content:string}[]} [o.history]
  * @param {string} o.model
- * @param {string|null} [o.reasoningEffort] - DeepSeek `reasoning_effort` ('none' = instant, no thinking);
- *   null or omitted leaves the field out, so the API default (thinking on, effort high) applies.
  * @param {string} o.systemPrompt
  * @param {number} o.maxSteps
  * @param {{ chat: Function }} o.client - see deepseek.js.
@@ -19,7 +17,7 @@
  * @param {(event: import('../model.ts').Event) => void} o.emit
  * @returns {Promise<{ stopReason: string, finalAnswer: string|null, error: object|null }>}
  */
-export async function runAgent({ review, question, history = [], model, reasoningEffort = null, systemPrompt, maxSteps, client, tool, emit }) {
+export async function runAgent({ review, question, history = [], model, systemPrompt, maxSteps, client, tool, emit }) {
   const t0 = performance.now()
   const startedAt = Date.now()
   const offset = abs => Math.round((abs - t0) * 10) / 10
@@ -37,7 +35,7 @@ export async function runAgent({ review, question, history = [], model, reasonin
   let finalAnswer = null
   let error = null
 
-  send('run_start', { question, model, reasoningEffort, startedAt: new Date(startedAt).toISOString() }, t0)
+  send('run_start', { question, model, startedAt: new Date(startedAt).toISOString() }, t0)
 
   for (let step = 0; step < maxSteps; step++) {
     const body = {
@@ -48,7 +46,6 @@ export async function runAgent({ review, question, history = [], model, reasonin
       stream: true,
       stream_options: { include_usage: true },
     }
-    if (reasoningEffort) body.reasoning_effort = reasoningEffort
     const startAbs = performance.now()
     send('llm_start', { step, messages: body.messages.length }, startAbs)
     const res = await client.chat({

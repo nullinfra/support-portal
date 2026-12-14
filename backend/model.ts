@@ -264,7 +264,7 @@ export async function converse(
       bundlePrompt: read("v7"),
       preload: ["/index.md"],
       platform,
-    }).text +
+    }) +
     "\n" +
     read("portal") +
     "\nCurrent authorized demo context: " +

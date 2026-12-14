@@ -3,7 +3,6 @@
  * The API key is only ever placed in the outgoing Authorization header; it is never returned.
  */
 
-export const FALLBACK_MODELS = ['deepseek-flash', 'deepseek-v4-pro']
 export const REQUEST_TIMEOUT_MS = 300_000
 
 /** Response headers worth keeping: everything except cookies. */
@@ -144,21 +143,5 @@ export function createDeepSeekClient({ apiKey, baseUrl, fetchImpl = fetch }) {
     return result
   }
 
-  /** Models of the account; falls back to the known ones. */
-  async function listModels() {
-    try {
-      const response = await fetchImpl(`${base}/models`, {
-        headers: { Authorization: `Bearer ${apiKey ?? ''}` },
-        signal: AbortSignal.timeout(8_000),
-      })
-      if (!response.ok) return { models: FALLBACK_MODELS, source: 'fallback', error: `HTTP ${response.status}` }
-      const json = await response.json()
-      const ids = (json?.data ?? []).map(m => m?.id).filter(id => typeof id === 'string')
-      return ids.length ? { models: ids, source: 'api' } : { models: FALLBACK_MODELS, source: 'fallback', error: 'empty list' }
-    } catch (error) {
-      return { models: FALLBACK_MODELS, source: 'fallback', error: String(error?.message ?? error) }
-    }
-  }
-
-  return { chat, listModels, baseUrl: base }
+  return { chat }
 }
