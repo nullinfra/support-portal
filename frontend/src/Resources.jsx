@@ -1,12 +1,10 @@
 /**
- * The left pane (the concept's Resources): the useful docs the agent found, each with why it fits,
- * Helped or Didn't fit once known. Below them, what only the live agent has: the pages it read on
+ * The left pane (the concept's Resources): the useful docs the agent found, each with why it fits.
+ * Below them, what only the live agent has: the pages it read on
  * the way (the traversal, plan section 12).
  */
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from './primitives.jsx'
-
-const STATUS = { helped: { tone: 'ok', label: 'Helped' }, didnt_fit: { tone: 'no', label: "Didn't fit" } }
 
 function kindOf(r) {
   const platform = Array.isArray(r.platform) && r.platform.length ? r.platform.join('/').toUpperCase() : null
@@ -14,15 +12,13 @@ function kindOf(r) {
 }
 
 function DocumentItem({ doc, isNew, onSeen }) {
-  const status = STATUS[doc.state]
   return (
     <div className={`doc${isNew ? ' new' : ''}`}>
       <div className="doc-card">
         <span className="doc-kind">
           {kindOf(doc)}
-          {isNew && !status && <span className="newtag">New</span>}
+          {isNew && <span className="newtag">New</span>}
         </span>
-        {status && <span className={`doc-status ${status.tone}`}>{status.label}</span>}
         <span className="doc-title">{doc.title ?? doc.path}</span>
         <span className="doc-why"><Icon name="sparkle" />{doc.reason}</span>
         {doc.publicUrl && (

@@ -4,9 +4,9 @@ import { PATHS, guidanceOutcomes } from './data.js'
 import { AgentAssessment } from './Assessment.jsx'
 
 /** The first screen: only the four paths, no greeting and no suggestions. */
-function IntroOffer({ send, sent }) {
+function IntroOffer({ send }) {
   return (
-    <div className="intro-offer" inert={sent}>
+    <div className="intro-offer">
       <p className="intro-eyebrow">I can help with</p>
       <div className="intro-tiles">
         {PATHS.map(p => (
@@ -132,7 +132,7 @@ export function Chat({ view, send, running, conversation, guidance, width, onRes
 
               {intro && (
                 <div className="chat-log sp-intro-log">
-                  {intro === 'open' && <IntroOffer send={send} sent={intro === 'sent'} />}
+                  {intro === 'open' && <IntroOffer send={send} />}
                 </div>
               )}
               {conversation}
