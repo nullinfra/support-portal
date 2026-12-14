@@ -125,43 +125,6 @@ const paths = {
       />
     </>
   ),
-  cloud: (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <path
-        d="M80,128a80,80,0,1,1,80,80H72A56,56,0,1,1,85.92,97.74"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
-  flag: (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <line
-        x1="48"
-        y1="224"
-        x2="48"
-        y2="56"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <path
-        d="M48,176c64-55.43,112,55.43,176,0V56C160,111.43,112,.57,48,56"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
   globe: (
     <>
       <rect width="256" height="256" fill="none" />
@@ -302,52 +265,6 @@ const paths = {
       />
     </>
   ),
-  "lock-key": (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <circle
-        cx="128"
-        cy="140"
-        r="20"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <line
-        x1="128"
-        y1="160"
-        x2="128"
-        y2="184"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <rect
-        x="40"
-        y="88"
-        width="176"
-        height="128"
-        rx="8"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <path
-        d="M88,88V56a40,40,0,0,1,80,0V88"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
   "magnifying-glass": (
     <>
       <rect width="256" height="256" fill="none" />
@@ -390,19 +307,6 @@ const paths = {
       />
       <path
         d="M223.69,42.18a8,8,0,0,0-9.87-9.87l-192,58.22a8,8,0,0,0-1.25,14.93L108,148l42.54,87.42a8,8,0,0,0,14.93-1.25Z"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
-  paperclip: (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <path
-        d="M160,80,76.69,164.69a16,16,0,0,0,22.63,22.62L198.63,86.63a32,32,0,0,0-45.26-45.26L54.06,142.06a48,48,0,0,0,67.88,67.88L204,128"
         fill="none"
         stroke="currentColor"
         strokeLinecap="round"
@@ -548,48 +452,6 @@ const paths = {
       />
     </>
   ),
-  "thumbs-down": (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <path
-        d="M32,48H80a0,0,0,0,1,0,0V152a0,0,0,0,1,0,0H32a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8Z"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <path
-        d="M80,152l40,80a32,32,0,0,0,32-32V176h64a16,16,0,0,0,15.87-18l-12-96A16,16,0,0,0,204,48H80"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
-  "thumbs-up": (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <path
-        d="M32,104H80a0,0,0,0,1,0,0V208a0,0,0,0,1,0,0H32a8,8,0,0,1-8-8V112A8,8,0,0,1,32,104Z"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <path
-        d="M80,104l40-80a32,32,0,0,1,32,32V80h64a16,16,0,0,1,15.87,18l-12,96A16,16,0,0,1,204,208H80"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
   user: (
     <>
       <rect width="256" height="256" fill="none" />
@@ -675,38 +537,6 @@ const paths = {
       />
     </>
   ),
-  upload: (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <line
-        x1="128"
-        y1="152"
-        x2="128"
-        y2="40"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <polyline
-        points="80 88 128 40 176 88"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <path
-        d="M216 152v56a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-56"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
   folder: (
     <>
       <rect width="256" height="256" fill="none" />
@@ -776,108 +606,11 @@ const paths = {
       />
     </>
   ),
-  "arrow-right": (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <line
-        x1="40"
-        y1="128"
-        x2="216"
-        y2="128"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <polyline
-        points="144 56 216 128 144 200"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
   check: (
     <>
       <rect width="256" height="256" fill="none" />
       <polyline
         points="40 136 96 192 216 72"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
-  stop: (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <rect
-        x="64"
-        y="64"
-        width="128"
-        height="128"
-        rx="12"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
-  lightning: (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <polygon
-        points="160 16 56 144 124 144 100 240 204 112 136 112 160 16"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
-  swap: (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <polyline
-        points="176 40 216 80 176 120"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <line
-        x1="40"
-        y1="80"
-        x2="216"
-        y2="80"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <polyline
-        points="80 136 40 176 80 216"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <line
-        x1="216"
-        y1="176"
-        x2="40"
-        y2="176"
         fill="none"
         stroke="currentColor"
         strokeLinecap="round"
@@ -960,56 +693,6 @@ const paths = {
       />
     </>
   ),
-  calendar: (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <rect
-        x="40"
-        y="48"
-        width="176"
-        height="168"
-        rx="8"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <line
-        x1="176"
-        y1="24"
-        x2="176"
-        y2="72"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <line
-        x1="80"
-        y1="24"
-        x2="80"
-        y2="72"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <line
-        x1="40"
-        y1="104"
-        x2="216"
-        y2="104"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
   eye: (
     <>
       <rect width="256" height="256" fill="none" />
@@ -1055,89 +738,6 @@ const paths = {
         strokeWidth="16"
       />
       <circle cx="128" cy="180" r="12" fill="currentColor" />
-    </>
-  ),
-  "list-checks": (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <polyline
-        points="40 64 56 80 88 48"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <polyline
-        points="40 128 56 144 88 112"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <polyline
-        points="40 192 56 208 88 176"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <line
-        x1="128"
-        y1="64"
-        x2="216"
-        y2="64"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <line
-        x1="128"
-        y1="128"
-        x2="216"
-        y2="128"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <line
-        x1="128"
-        y1="192"
-        x2="216"
-        y2="192"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-    </>
-  ),
-  skip: (
-    <>
-      <rect width="256" height="256" fill="none" />
-      <polyline
-        points="56 56 128 128 56 200"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
-      <polyline
-        points="128 56 200 128 128 200"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="16"
-      />
     </>
   ),
   book: (
