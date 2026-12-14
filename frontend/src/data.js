@@ -1,13 +1,15 @@
 /** Static copy of the portal: the demo people, the entry paths and starters, labels. */
+import { ACCESS, PEOPLE as WORLD_PEOPLE } from '../../backend/world.js'
 
 export const PROJECTION = 'supportPortal'
 export const PANEL = 'support-portal'
 
-/** The demo people (src/world.js holds their infrastructures). */
-export const PEOPLE = {
-  tomas: { id: 'tomas', first: 'Tomas', name: 'Tomas Reyl', org: 'Kestrelin', role: 'Partner consultant', initials: 'TR', infrastructures: 20 },
-  ines: { id: 'ines', first: 'Inês', name: 'Inês Dorval', org: 'Mossgate Furniture', role: 'Developer', initials: 'ID', infrastructures: 1 },
-}
+/** The demo people, from the same record the agent is given, plus what the header shows. */
+export const PEOPLE = Object.fromEntries(Object.entries(WORLD_PEOPLE).map(([id, p]) => [id, {
+  ...p,
+  initials: p.name.split(' ').map(word => word[0]).join(''),
+  infrastructures: ACCESS[id].length,
+}]))
 
 export const ENGINEER = { name: 'Ada Brandt', initials: 'AB' }
 
