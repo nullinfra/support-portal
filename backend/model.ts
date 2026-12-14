@@ -125,14 +125,15 @@ type Check = {
   location?: string;
   reason?: string;
 };
+// Models sometimes wrap the JSON reply in a Markdown code fence.
+const parseReply = (text: string): unknown =>
+  JSON.parse(text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ""));
 export function validate(
   text: string,
   opened: Set<string>,
   reports: string[] = [],
 ) {
-  const value = response.parse(
-    JSON.parse(text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, "")),
-  );
+  const value = response.parse(parseReply(text));
   if ((value.page === null) !== Boolean(value.noAction))
     throw Error("missing_decision");
   const canonical = (path: string, location: string) => {
@@ -335,7 +336,7 @@ export async function converse(
   function inspect(text: string, first: boolean) {
     let raw: unknown;
     try {
-      raw = JSON.parse(text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ""));
+      raw = parseReply(text);
     } catch {
       raw = undefined;
     }
