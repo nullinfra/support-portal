@@ -24,6 +24,10 @@ For live answers, create a private .env from .env.example, set MODEL_MODE=live a
 
 Set DEV_TOKEN to a long random value in .env and restart. Open [developer runs](http://127.0.0.1:4100/developer) and enter that value. Access is disabled without a token. The last 100 completed model turns include duration, tool reads and usage when supplied. Set all three PRICE_*_PER_M values in USD per million tokens to show estimates. Mock calls have no billable usage. The dashboard excludes prompts, credentials, raw provider responses and customer message text.
 
+## A2A agent for ODC
+
+`npm run a2a` starts a separate A2A 0.3.0 server around the same ReAct agent, for the ODC A2A connector. It serves the agent card at `/.well-known/agent-card.json` and JSON-RPC at `/a2a`. Every call needs the `X-API-Key` header set to `A2A_API_KEY`. With `A2A_ECHO=1` it answers "echo: <question>" without a model and logs each request's shape with its text redacted. Set `A2A_ECHO_DELAY_MS` to find the caller's timeout. Each live run stops after `A2A_BUDGET_MS`. Set `A2A_PUBLIC_URL` to the HTTPS address ODC uses. See [the ODC A2A study](docs/odc-study/A2A-ReAct-agent-in-ODC.md).
+
 ## Docker Compose
 
 Set a new POSTGRES_PASSWORD in .env. Run `docker compose up --build` and open the same local URL. Stop a local server on port 4100 first. Compose serves the compiled client and API together, mounts knowledge read-only and stores PostgreSQL 17 in a named volume. It uses separate storage from local PGlite.

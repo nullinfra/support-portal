@@ -6,7 +6,8 @@
     "build": "tsc && vite build frontend",
     "start": "node --env-file-if-exists=.env backend/server.ts",
     "test": "node --test tests/*.test.mjs",
-    "smoke": "node tests/browser.mjs"
+    "smoke": "node tests/browser.mjs",
+    "a2a": "node --env-file-if-exists=.env backend/a2a.ts"
   },
   "dependencies": {
     "react": "^19.2.0",
