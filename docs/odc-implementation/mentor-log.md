@@ -104,3 +104,21 @@ if(element) {
   - New: `if (el) { el.innerHTML = out.join(''); el.classList.add('font-size-base'); }`
 - Added or deleted: nothing.
 - Unchanged: everything else. Warning left: server action call in `Chat/OnSendMessage` exposed without authentication.
+
+## A4 attempt, 15 Dec 2026: no emoji or sign-offs (sent to the wrong app)
+
+**Prompt:** In BuildMessages, insert "Do not use emoji, and do not add chatty sign-offs or remarks about yourself, such as "So yes, I was sure!"." right after "Keep your reply short and keep any source links the tool returned." (Ending with the standard change-list request.)
+
+**Mentor reported:** No changes. The prompt was sent while SupportPortalTesttestapp was open, and BuildMessages belongs to the agentic app SupportPortalTest. Mentor edits only the open app. It also noted that several other agent apps in the tenant have a BuildMessages action. To retry, open SupportPortalTest and send the same prompt.
+
+## A4, 15 Dec 2026: no emoji or sign-offs (SupportPortalTest)
+
+**Prompt:** Same as the A4 attempt, sent with SupportPortalTest open and BuildMessages selected.
+
+**Mentor reported:**
+- Modified the SystemMessage Assign in `BuildMessages` (right after Start): property `SystemMessageContent.ContentText`.
+  - Old: the A3 prompt.
+  - New: the same text, with "Do not use emoji, and do not add chatty sign-offs or remarks about yourself, such as "So yes, I was sure!"." inserted after "Keep your reply short and keep any source links the tool returned.".
+  - In the expression editor the inner quotes are doubled (`""So yes, I was sure!""`), which is how OutSystems escapes quotes in text literals.
+- Added or deleted: nothing.
+- Unchanged: everything else. The two `GetGroundingData` warnings are still there.

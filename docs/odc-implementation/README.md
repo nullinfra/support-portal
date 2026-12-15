@@ -40,4 +40,4 @@ Browser ─► SupportPortalTesttestapp (Reactive Web App, screen Chat)
 - The web app's Chat screen allows anonymous access, so anyone with its URL can use the agent while the tunnel is up.
 - The quick tunnel's address changes whenever `cloudflared` restarts, and the Portal connection URL must then be updated. A fixed address needs a named tunnel or a hosted container.
 - `"blocking": false` from ODC is answered synchronously. This works while answers take a few seconds. It hasn't been tested with slow answers.
-- The A2A server, its tests and these docs are committed on branch `a2a-odc` (not pushed).
+- The A2A server, its tests and these docs are committed on branch `a2a-odc` and pushed to GitHub (origin/a2a-odc, 15 Dec 2026).
